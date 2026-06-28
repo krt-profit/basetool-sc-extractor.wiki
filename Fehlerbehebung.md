@@ -1,0 +1,132 @@
+# Fehlerbehebung & FAQ
+
+Gesammelte Lösungen für die häufigsten Fragen und alle bekannten Fehler-,
+Warn- und Sonderzustände. Die workflow-spezifischen Details stehen jeweils auf den
+verlinkten Seiten.
+
+---
+
+## Allgemein
+
+**Die App startet nicht / Windows warnt vor dem Installer.**
+Lade die MSI nur von der offiziellen
+[GitHub-Releases-Seite](https://github.com/krt-profit/basetool-sc-extractor/releases).
+Warnt SmartScreen, über **„Weitere Informationen" → „Trotzdem ausführen"** starten.
+Ein separates Java ist **nicht** nötig (siehe **[Installation](Installation)**).
+
+**Meine Sprache/Fenstergröße wird nicht gemerkt.**
+So gewollt — die App speichert bewusst keine Einstellungen und startet immer auf
+Deutsch (siehe **[Bedienung](Bedienung)**).
+
+**Es erscheint kein Update-Banner.**
+Du bist entweder aktuell, oder es gibt keine fertige neuere Version, oder keine
+Internetverbindung. Alles normal. Manuell aktualisieren geht jederzeit über die
+Releases-Seite (siehe **[Updates](Updates)**).
+
+**Update schlägt fehl (rotes Banner).**
+**„Erneut versuchen"** klicken; meist ist es eine wackelige Verbindung. Sonst die
+neue MSI von Hand herunterladen und ausführen.
+
+---
+
+## Blueprints
+
+| Meldung / Situation | Lösung |
+|---|---|
+| **„Bitte einen Channel-Ordner auswählen."** / **„Ordner nicht gefunden: …"** | Gültigen Channel-Ordner wählen (z. B. `…\StarCitizen\LIVE`). |
+| **„Keine Game.log und kein ‚logbackups'-Ordner …"** / „Keine Logs gefunden" | Falscher Ordner — auf den **Channel**-Ordner zeigen, nicht aufs Spiel-Stammverzeichnis. |
+| **„… Log(s) übersprungen (nicht lesbar): …"** (orange) | Ergebnis ist gültig, nur unvollständig. Star Citizen schließen (hält Logs offen) und erneut ausführen. |
+| **„Keine Log-Datei lesbar — … übersprungen."** | Alle Logs gesperrt/beschädigt. Star Citizen schließen, Rechte prüfen, erneut versuchen. |
+| **„Konnte ‚…' nicht öffnen: …"** | Kein Standardprogramm für die Datei — manuell über den Pfad öffnen. |
+| **Die Zahl der Blueprints stimmt nicht mit meiner Erwartung überein.** | Jedes Blueprint wird genau einmal gezählt; doppelt kopierte Logs werden automatisch entdoppelt. HOTFIX wird mitgezählt, wenn der `LIVE`-Ordner gewählt ist. |
+
+Volle Anleitung: **[Workflow: Blueprints](Workflow-Blueprints)**.
+
+---
+
+## Refinery — Vorprüfung & Ollama
+
+| Meldung / Situation | Lösung |
+|---|---|
+| **„Ollama ist nicht erreichbar."** | Ollama installieren ([ollama.com](https://ollama.com/download)) und starten (`ollama serve`), Endpoint prüfen, **„Erneut prüfen"**. |
+| **„Modell ‚…' ist nicht installiert."** | **„Laden"** klicken (oder `ollama pull qwen3-vl:8b-instruct` von Hand), dann **„Erneut prüfen"**. |
+| **„Modell-Download fehlgeschlagen: …"** | Internet & freien Speicher (~6 GB) prüfen, erneut versuchen. |
+| **Ich habe Ollama/das Modell erst nach der Prüfung installiert.** | Die Vorprüfung läuft pro Sitzung nur einmal automatisch — **„Erneut prüfen"** klicken. |
+| **Endpoint geändert, nichts passiert.** | Nach dem Ändern **„Erneut prüfen"** klicken (Bearbeiten allein prüft nicht neu). |
+| **„Weiter: Bilder laden" ist ausgegraut.** | Ollama muss **bereit** (grün) sein **und** Star Citizen geschlossen sein oder **„Trotzdem fortfahren"** angehakt. |
+| **Extraktion ist sehr langsam.** | Vermutlich CPU-Modus oder SC läuft parallel. SC schließen; bei genug VRAM aufs GPU-Modell stellen. |
+| **GPU steht auf „unbekannt".** | Bei AMD/Intel normal — Extraktion funktioniert trotzdem. |
+
+Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
+
+---
+
+## Refinery — Bilder & Extraktion
+
+| Meldung / Situation | Lösung |
+|---|---|
+| **„Keine PNG/JPG-Bilder in diesem Ordner gefunden."** | Richtigen Ordner wählen; Format muss PNG/JPG/JPEG sein. |
+| **„… Bild(er) niedrig aufgelöst …"** | Als Vollbild in höchster Auflösung neu aufnehmen (siehe **[Gute Screenshots](Screenshots-aufnehmen)**). |
+| **„Screenshot vor GET QUOTE aufgenommen — Ausbeute/Kosten fehlen."** | Im Spiel *GET QUOTE* drücken und neu aufnehmen. |
+| **„Alle Bilder sind im GET-QUOTE-Zustand …"** | Der Auftrag wird als „ohne Quote" markiert; für volle Werte neu mit Quote aufnehmen. |
+| **„Extraktion fehlgeschlagen: …"** | Meist ist Ollama nicht mehr erreichbar — prüfen, ob es läuft; zurück zu *Bilder* und neu starten. |
+| **Eingefügte Bilder sind nach Neustart weg.** | Ohne gewählten Ordner liegen sie in einem temporären Ordner, der beim Beenden gelöscht wird — vorher einen Ordner wählen. |
+| **Der falsche Auftrag wurde gelesen.** | Bei mehreren Panels nebeneinander wird das **linkeste** (neueste) gelesen — gewünschten Auftrag nach links bringen oder vorab zuschneiden. |
+| **Englische Zeilen in der „Konsole".** | Die Protokollzeilen (`· Locate …`, `✓ Read …`) sind absichtlich englisch — kein Fehler. |
+
+---
+
+## Refinery — Review & Werte
+
+| Frage | Antwort |
+|---|---|
+| **Was bedeutet eine rote/gelbe Konfidenz?** | Gelb = automatisch korrigiert (kurz prüfen), rot = strittig (bitte prüfen). Siehe **[Review & Auffälligkeiten](Review-und-Auffaelligkeiten)**. |
+| **Ein Refine-Schalter sieht falsch aus.** | Die App korrigiert ihn meist anhand der Ausbeute — im Zweifel der Ausbeute vertrauen. |
+| **Der Standort fehlt.** | Bei vorgeschnittenen Panel-Bildern fehlt der Standort (steht außerhalb des Panels) — im Review oder Basetool nachtragen. |
+| **Werte sind unsicher — was tun?** | Über **„Zurück"** zu den Bildern, den Auftrag näher/größer und frontal neu aufnehmen, neu extrahieren. |
+| **„Ungespeicherte Korrektur"** beim Weitergehen. | Eine Bearbeitung ist noch offen — **„Zurück zum Bearbeiten"** oder bewusst **„Verwerfen & weiter"**. |
+| **Was muss ich im Basetool ergänzen?** | Besitzer · Mission · sonstige Kosten · Erzverkäufe · Start (Hinweis im Review). |
+
+---
+
+## An Basetool senden
+
+| Meldung (nach „Versand fehlgeschlagen:") | Lösung |
+|---|---|
+| **„the approval window expired — please try again"** | Erneut senden und im Browser **zügig** bestätigen. |
+| **„the request was denied"** | Im Browser **bestätigen** (mit dem richtigen Konto). |
+| **„could not reach the basetool: …"** | Verbindung/Firewall prüfen; sonst „Stattdessen als JSON speichern" und manuell hochladen. |
+| **„the basetool rejected the upload (HTTP …)"** | Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
+| **Browser öffnet nicht.** | **„Browser erneut öffnen"** klicken; sonst abbrechen und JSON speichern + manuell importieren. |
+| **Ich will die gemerkte Anmeldung löschen.** | Start → **„Vom Basetool trennen"**. |
+| **Ich will die Einwilligungs-Abfrage zurück.** | `%APPDATA%\Basetool SC Extractor\config.json` löschen. |
+
+Volle Anleitung: **[An Basetool senden](An-Basetool-senden)**.
+
+---
+
+## Häufige Fragen (FAQ)
+
+**Wird beim Auslesen etwas hochgeladen?**
+Nein. Auslesen ist rein lokal. Gesendet wird nur, wenn du **„An Basetool senden"**
+klickst — und auch dann nur die JSON, nie Screenshots/Logs (siehe
+**[Datenschutz](Datenschutz)**).
+
+**Brauche ich Ollama für Blueprints?**
+Nein, nur für **Refinery**.
+
+**Ist meine Hardware zu schwach?**
+Nein — unter 8 GB VRAM läuft die KI im **CPU-Modus** (gleiche Genauigkeit, nur
+langsamer, ~30 s pro Bild).
+
+**Wo landet meine exportierte Datei?**
+Wo du sie speicherst. Standard für Blueprints: `Dokumente\blueprints.json`; für
+Refinery: `RefineryExtract.json` neben deinem Screenshot-Ordner.
+
+**Lässt sich die App restlos entfernen?**
+Ja — siehe **[Deinstallation](Deinstallation)**. Nur deine eigenen Daten
+(exportierte JSON, gemerkte Anmeldung, Einwilligung) bleiben bewusst stehen.
+
+---
+
+*Zurück zur* **[Startseite](Home)**.

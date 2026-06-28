@@ -1,0 +1,146 @@
+# An Basetool senden
+
+Statt eine JSON-Datei zu speichern und von Hand hochzuladen, kannst du das Ergebnis
+**direkt an dein eigenes Basetool-Konto** senden. Das gilt für **beide** Workflows.
+
+> **Wichtig:** Es wird **nichts automatisch** gesendet. Der Versand passiert
+> **ausschließlich**, wenn du den Knopf **„An Basetool senden"** klickst. Und auch
+> dann verlässt nur die fertige **JSON** deinen Rechner — **deine Screenshots
+> verlassen ihn nie.**
+
+---
+
+## Wo der Knopf ist
+
+Der orangefarbene Knopf **„An Basetool senden"** steht jeweils im **letzten Schritt**
+eines Workflows:
+
+- **Blueprints** — in der **Zusammenfassung** (Schritt 3).
+- **Refinery** — im **Export**-Schritt (Schritt 5).
+
+Daneben gibt es immer die Alternative **„Als JSON exportieren"**, falls du lieber
+eine Datei speichern und manuell importieren willst.
+
+> Es gibt **keinen** separaten „Anmelden"-Knopf. Die Anmeldung passiert automatisch
+> beim **ersten** Senden. Auf der **Start**-Seite siehst du nur den Verbindungsstatus
+> (siehe unten).
+
+---
+
+## Der Versand Schritt für Schritt
+
+### 1. Einwilligung (nur beim allerersten Mal)
+
+Beim allerersten Senden erscheint ein Hinweis **„An Basetool senden"** mit der
+Erklärung, was gesendet wird:
+
+> „Die erzeugte JSON-Datei wird über eine verschlüsselte Verbindung an dein eigenes
+> Basetool-Konto gesendet (enthält dein Spieler-Handle und die abgefragten
+> Mengen/Beträge). Danach öffnet sich die Basetool-Seite mit vorausgefüllten Werten
+> — gespeichert wird erst nach deiner Prüfung dort. Bilder verlassen deinen Rechner
+> nie."
+
+Mit **„Senden"** stimmst du zu (das wird gemerkt — die Abfrage kommt **kein** zweites
+Mal), mit **„Abbrechen"** brichst du ab.
+
+### 2. Im Browser bestätigen (Anmeldung)
+
+Beim ersten Senden (oder wenn die gemerkte Anmeldung abgelaufen ist) öffnet die App
+**deinen Browser** und zeigt im Fenster **„Im Browser bestätigen"** einen **Code**
+(z. B. „Code: ABCD-EFGH"):
+
+> „Wir haben deinen Browser geöffnet. Melde dich an (falls nötig) und bestätige den
+> unten gezeigten Code, um den Versand freizugeben."
+
+Im Browser meldest du dich bei deinem Basetool-Konto an (falls nicht schon
+geschehen) und bestätigst den angezeigten Code. Bist du bereits angemeldet, genügt
+meist ein einziger Klick. Solange wartet die App (*„Warte auf Freigabe…"*). Öffnet
+sich kein Browser, hilft **„Browser erneut öffnen"**.
+
+### 3. Senden & Fertig
+
+Nach der Freigabe sendet die App (*„Sende an Basetool…"*). Danach erscheint
+**„Gesendet"**:
+
+> „Die Daten liegen in deinem Basetool bereit. Öffne die Seite, um sie zu prüfen und
+> zu speichern."
+
+Mit **„Im Basetool öffnen"** kommst du direkt zur **vorausgefüllten** Seite im
+Browser. Dort prüfst du die Werte und **speicherst** sie — erst dann sind sie im
+Basetool dauerhaft abgelegt. **„Schließen"** schließt nur das Fenster (die Daten
+liegen trotzdem im Basetool bereit).
+
+---
+
+## Gemerkte Anmeldung („verbunden bleiben")
+
+Nach der ersten erfolgreichen Anmeldung **merkt** sich die App die Verbindung. Beim
+nächsten Senden läuft alles **still im Hintergrund** — ohne Browser, ohne Code: Du
+siehst nur kurz *„Sende an Basetool…"* und dann *„Gesendet"*.
+
+Auf der **Start**-Seite zeigt ein kleiner Punkt unten rechts den Status:
+
+- **„Mit Basetool verbunden"** — eine Anmeldung ist gespeichert.
+- **„Nicht mit Basetool verbunden"** — keine gespeicherte Anmeldung.
+
+---
+
+## Verbindung trennen („Vom Basetool trennen")
+
+Auf der **Start**-Seite klickst du bei bestehender Verbindung auf **„Vom Basetool
+trennen"**. Eine Rückfrage erklärt:
+
+> „Die gespeicherte Anmeldung wird zurückgezogen und vom Rechner gelöscht. Beim
+> nächsten Senden wird die Freigabe erneut abgefragt."
+
+Mit **„Trennen"** wird die Anmeldung **serverseitig zurückgezogen** und **lokal
+gelöscht**. Danach verlangt das nächste Senden wieder die Browser-Freigabe.
+
+> **Hinweis:** Das Trennen entfernt nur die **gespeicherte Anmeldung**, nicht die
+> einmal erteilte **Einwilligung** (die liegt in der `config.json`). Willst du auch
+> die Einwilligungs-Abfrage zurücksetzen, lösche die `config.json` — siehe
+> **[Datenschutz](Datenschutz)** und **[Deinstallation](Deinstallation)**.
+
+---
+
+## Was wird gespeichert und wo?
+
+Sobald du „An Basetool senden" nutzt, legt die App zwei Dinge **außerhalb** des
+Programmordners ab:
+
+| Datei | Ort | Inhalt |
+|---|---|---|
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung und die Ziel-Adresse — **kein Geheimnis**. |
+| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer). |
+
+Beides bleibt bei einer Deinstallation **erhalten** — wie du es entfernst, steht
+unter **[Deinstallation](Deinstallation)**.
+
+---
+
+## Wenn der Versand fehlschlägt
+
+Schlägt etwas fehl, zeigt die App **„Versand fehlgeschlagen: …"** mit einer kurzen
+Begründung. Du hast dann immer die Möglichkeit, stattdessen **„Stattdessen als JSON
+speichern"** zu wählen und die Datei manuell hochzuladen.
+
+Die häufigsten Fälle:
+
+| Meldung (nach „Versand fehlgeschlagen:") | Ursache | Lösung |
+|---|---|---|
+| **„the approval window expired — please try again"** | Du hast die Freigabe im Browser nicht rechtzeitig (~10 Min.) bestätigt. | Erneut senden und im Browser zügig bestätigen. |
+| **„the request was denied"** | Die Anfrage wurde im Browser abgelehnt. | Erneut senden und **bestätigen** (mit dem richtigen Konto). |
+| **„could not reach the basetool: …"** | Keine Verbindung zum Server (Netz, DNS, Firewall). | Internetverbindung/Firewall prüfen, erneut versuchen — oder JSON speichern und manuell hochladen. |
+| **„the basetool rejected the upload (HTTP …)"** bzw. eine Server-Meldung | Der Server hat die Daten abgelehnt (z. B. Prüf-/Kontingentgrund). | Die Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
+| **„device-authorization request failed: …"** | Der Anmeldeserver war nicht erreichbar. | Verbindung prüfen, später erneut versuchen. |
+
+> **Browser öffnet nicht?** Hat dein System keinen funktionierenden Standardbrowser,
+> kann die automatische Anmeldung hängen. Workaround: abbrechen und stattdessen **„Als
+> JSON exportieren"** nutzen und die Datei manuell im Basetool importieren.
+
+Manueller Import (Refinery): *Basetool → Refinery → Aufträge → „Auftrag importieren"
+→ JSON wählen → Formular prüfen und speichern.*
+
+---
+
+*Siehe auch:* **[Datenschutz & lokale Verarbeitung](Datenschutz)** · **[Das JSON-Datenformat](Datenformat)** · **[Deinstallation](Deinstallation)**

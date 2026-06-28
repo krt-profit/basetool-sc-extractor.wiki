@@ -1,0 +1,93 @@
+# Datenschutz & lokale Verarbeitung
+
+Die App ist auf **lokale Verarbeitung** ausgelegt. Diese Seite fasst zusammen, was
+auf deinem Rechner bleibt, was nur auf deinen ausdrücklichen Wunsch gesendet wird,
+und was wo gespeichert wird.
+
+---
+
+## Der Grundsatz
+
+- **Das Auslesen läuft vollständig lokal.** Logs und Screenshots werden auf deinem
+  Rechner verarbeitet.
+- **Es wird nichts automatisch hochgeladen.** Der **einzige** ausgehende Versand ist
+  der Knopf **„An Basetool senden"**, den du selbst auslöst.
+- **Deine Screenshots und Log-Dateien verlassen den Rechner nie** — auch beim Senden
+  nicht. Übertragen wird nur die erzeugte **JSON**.
+
+---
+
+## Was lokal bleibt
+
+| Daten | Bleibt … |
+|---|---|
+| `Game.log` und `logbackups` | werden nur **gelesen**, nie verändert, nie gesendet. |
+| Refinery-**Screenshots** | werden nur lokal ausgewertet; sie verlassen den Rechner **zu keinem Zeitpunkt**. |
+| Die **KI-Auswertung** (Ollama) | läuft komplett lokal auf deiner Hardware. Es gibt **keinen** Cloud-Modus. |
+| Die **Texterkennung (OCR)** | ist in der App eingebaut und läuft lokal. |
+
+---
+
+## Was — und nur wenn du es auslöst — gesendet wird
+
+Klickst du **„An Basetool senden"**, wird die fertige **JSON** über eine
+**verschlüsselte (HTTPS-)Verbindung** an dein eigenes Basetool-Konto übertragen.
+Inhalt:
+
+- **Blueprints:** dein Spieler-Handle und die ausgelesenen Blueprint-Daten.
+- **Refinery:** dein Spieler-Handle (sofern im Panel sichtbar) und die abgefragten
+  Mengen/Beträge des Auftrags.
+
+**Nicht enthalten:** numerische Konto-IDs (`geid`/`accountId`) werden grundsätzlich
+**nicht** gespeichert oder gesendet. **Bilder** werden nie übertragen.
+
+Details zum Versand und zur Anmeldung: **[An Basetool senden](An-Basetool-senden)**.
+
+### Update-Prüfung
+
+Beim Start fragt die App bei GitHub nach der neuesten Version. Dabei werden
+**ausschließlich Release-Informationen abgerufen** — es werden **keine
+Nutzungsdaten** gesendet. Ohne Internet passiert nichts (siehe **[Updates](Updates)**).
+
+---
+
+## Was auf der Festplatte gespeichert wird
+
+Die App ist bewusst **zustandslos** und speichert standardmäßig **keine**
+Einstellungen (auch die Sprachwahl und Fenstergröße werden nicht gemerkt). Erst die
+Funktion **„An Basetool senden"** legt zwei benutzerbezogene Dinge an — **außerhalb**
+des Programmordners:
+
+| Was | Ort | Inhalt | Geheimnis? |
+|---|---|---|---|
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Einwilligung zum Senden + Ziel-Adresse | nein |
+| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager** (Eintrag „Basetool SC Extractor") | gemerkte Anmeldung, DPAPI-geschützt, pro Benutzer | ja (geschützt) |
+
+Außerdem liegen deine **selbst exportierten JSON-Dateien** dort, wo du sie
+gespeichert hast (Standard für Blueprints: `Dokumente\blueprints.json`).
+
+### Diese Dinge wieder entfernen
+
+- **Anmeldung:** In der App **Start → „Vom Basetool trennen"** (zieht sie
+  serverseitig zurück und löscht sie lokal) oder den Eintrag im Windows-
+  Anmeldeinformations-Manager löschen.
+- **Einwilligung/Ziel-Adresse:** den Ordner `%APPDATA%\Basetool SC Extractor\`
+  löschen.
+- **Exportierte JSON:** liegt bei dir — selbst löschen, falls gewünscht.
+
+Eine **Deinstallation** entfernt das Programm restlos, lässt diese benutzerbezogenen
+Daten aber bewusst stehen — siehe **[Deinstallation](Deinstallation)**.
+
+---
+
+## Wohin gesendet wird (technisch)
+
+- **Ziel-Adresse (Standard):** `https://ingest.profit-base.online`.
+- **Verbindung:** immer verschlüsselt (HTTPS).
+- **Anmeldung:** über ein Standard-Anmeldeverfahren (OAuth2 Device-Grant) bei deinem
+  Basetool-Konto; die App speichert **kein** Passwort, nur den geschützten
+  Auffrischungs-Token.
+
+---
+
+*Siehe auch:* **[An Basetool senden](An-Basetool-senden)** · **[Deinstallation](Deinstallation)** · **[Updates](Updates)**
