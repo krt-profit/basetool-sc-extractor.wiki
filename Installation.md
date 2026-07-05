@@ -81,7 +81,11 @@ Nein. Die Laufzeit ist mitgeliefert. Für Refinery brauchst du nur **Ollama** (d
 ist kein Java/Python, sondern eine eigenständige KI-Laufzeit).
 
 **Kann ich auf einen anderen Ordner installieren?**
-Ja — der Assistent bietet einen Schritt zur Ordnerauswahl an.
+Ja — der Assistent bietet einen Schritt zur Ordnerauswahl an. **Empfehlung:** Bleib beim
+Systemlaufwerk **`C:`**. Auf einem anderen Laufwerk (z. B. `D:`/`E:`) kann ein späteres
+**Update** mit dem Windows-Installer-Fehler „Could not set file security … Error: 5"
+scheitern (siehe **[Updates](Updates)** und **[Fehlerbehebung](Fehlerbehebung)**); dann
+hilft im Dialog **„Als Administrator erneut versuchen?"** ein Klick auf **Ja**.
 
 **Funktioniert die App auf macOS oder Linux?**
 Die App ist eine **Windows**-Anwendung und wird nur als Windows-MSI ausgeliefert.

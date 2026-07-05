@@ -27,6 +27,16 @@ Releases-Seite (siehe **[Updates](Updates)**).
 **„Erneut versuchen"** klicken; meist ist es eine wackelige Verbindung. Sonst die
 neue MSI von Hand herunterladen und ausführen.
 
+**Beim Update erscheint endlos „Could not set file security for file …\Config.Msi\….rbf. Error: 5".**
+Ein Windows-Installer-Fehler (Error 1926), der auftritt, wenn die App auf einem
+**Nicht-Systemlaufwerk** (z. B. `D:` oder `E:`) installiert ist — dort darf ein
+normaler Benutzer die nötigen Dateirechte nicht setzen, und der Installer fragt für
+jede betroffene Datei einzeln nach (daher die scheinbar endlose Kette). Nach dem
+fehlgeschlagenen Versuch bietet der Installer **„Als Administrator erneut versuchen?"**
+an — mit **Ja** bestätigen. Am zuverlässigsten ist es, die App auf dem
+**Systemlaufwerk `C:`** zu installieren. Details und der manuelle Weg:
+**[Updates → Wenn das Update fehlschlägt](Updates)**.
+
 ---
 
 ## Blueprints

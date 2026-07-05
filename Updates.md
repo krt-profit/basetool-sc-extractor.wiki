@@ -81,6 +81,25 @@ Begründung. Dann hast du zwei Schaltflächen:
 herunter und führe sie aus — das ist gleichwertig zum automatischen Update (siehe
 **[Installation](Installation)**).
 
+### „Als Administrator erneut versuchen?"
+
+Der eigentliche Einbau läuft, **nachdem sich die App geschlossen hat**, über den
+Windows-Installer. Scheitert dieser Schritt, zeigt der Installer-Helfer einen Dialog
+**„Als Administrator erneut versuchen?"**:
+
+- **Ja** — die Installation wird **mit Administratorrechten** wiederholt (Windows fragt
+  dazu einmal über die Benutzerkontensteuerung nach). Das behebt insbesondere den Fehler
+  **„Could not set file security for file …\Config.Msi\….rbf. Error: 5"** (Windows-Installer
+  Error 1926). Er tritt auf, wenn die App auf einem **Nicht-Systemlaufwerk** (z. B. `D:`
+  oder `E:`) installiert ist: Dort darf ein normaler Benutzer die nötigen Dateirechte nicht
+  setzen, mit Administratorrechten aber schon.
+- **Nein** — es bleibt bei der bisher installierten Version; es wird nichts verändert.
+
+> **Am zuverlässigsten** liegt die App auf dem **Systemlaufwerk `C:`** (der Standardpfad
+> `%LOCALAPPDATA%\Basetool SC Extractor\` liegt genau dort). Kommt der Fehler immer wieder
+> und hilft der Admin-Versuch nicht — etwa weil dein Konto keine Administratorrechte hat —,
+> deinstalliere die App und installiere sie neu unter `C:`.
+
 ---
 
 ## Gut zu wissen / Sonderfälle
@@ -91,6 +110,7 @@ herunter und führe sie aus — das ist gleichwertig zum automatischen Update (s
 | **Die App schließt sich beim Update von selbst.** | So gewollt: Der Installer kann den laufenden Programmordner nur ersetzen, wenn die App beendet ist. Einfach nach der Installation neu starten. |
 | **Das Setup-Fenster erscheint, ich breche es ab.** | Kein Problem — die installierte Version bleibt erhalten, und die heruntergeladene Update-Datei wird trotzdem aufgeräumt. |
 | **Der Download wirkt „eingefroren".** | Bei langsamer Leitung oder unbekannter Dateigröße läuft die Fortschrittsanzeige als unbestimmter Balken — das ist kein Fehler. Notfalls abbrechen und erneut versuchen. |
+| **Endlose „…\Config.Msi\….rbf. Error: 5"-Meldung.** | Der Installer kann auf einem Nicht-Systemlaufwerk (`D:`/`E:`) die Dateirechte nicht setzen. Im Dialog **„Als Administrator erneut versuchen?"** auf **Ja** — oder die App auf `C:` neu installieren (siehe oben). |
 | **Eine alte `.msi` liegt noch im Temp-Ordner.** | Falls ein Update-Vorgang einmal hart abgebrochen wurde: Die App räumt den Ordner `%TEMP%\basetool-sc-extractor-update\` beim nächsten Start selbst auf. Du kannst ihn auch gefahrlos selbst löschen. |
 
 ---
