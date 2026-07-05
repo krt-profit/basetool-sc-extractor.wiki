@@ -49,14 +49,17 @@ Ein Klick startet die folgende Abfolge — du musst nichts weiter tun:
    Ist die Datei unvollständig oder beschädigt, wird sie verworfen und das Banner
    wechselt in den Fehlerzustand.
 3. **Installieren & Beenden.** Das Banner zeigt **„Installer gestartet — die App
-   wird jetzt beendet. Die Update-Datei wird nach der Installation automatisch
-   gelöscht."** Die App **schließt sich**, damit der Installer den Programmordner
-   ersetzen kann.
-4. **Aufräumen.** **Nach der Installation wird die Update-Datei automatisch wieder
-   gelöscht** — auch wenn du das Setup mittendrin abbrichst, bleibt nichts zurück.
+   wird jetzt beendet…"**. Die App **schließt sich**, damit der Installer den
+   Programmordner ersetzen kann.
+4. **Neu starten & Aufräumen.** Nach der Installation **startet die App automatisch
+   wieder** — du musst sie nicht von Hand öffnen. Die Update-Datei wird dabei
+   **automatisch wieder gelöscht**; auch wenn du das Setup mittendrin abbrichst,
+   bleibt nichts zurück.
 
-Nach dem Update startest du die App wie gewohnt über das Startmenü oder die
-Desktop-Verknüpfung.
+> Der automatische Neustart greift auf die installierte Version — egal, ob das
+> Update eingespielt oder (etwa nach einem Abbruch) zurückgerollt wurde. Sollte er
+> einmal ausbleiben, startest du die App wie gewohnt über das Startmenü oder die
+> Desktop-Verknüpfung.
 
 ### „Später"
 
@@ -107,7 +110,7 @@ Windows-Installer. Scheitert dieser Schritt, zeigt der Installer-Helfer einen Di
 | Situation | Erklärung |
 |---|---|
 | **Es erscheint nie ein Banner.** | Entweder bist du aktuell, oder es gibt gerade keine fertige neuere Version, oder es besteht keine Internetverbindung. Das ist normal — die App funktioniert trotzdem voll. |
-| **Die App schließt sich beim Update von selbst.** | So gewollt: Der Installer kann den laufenden Programmordner nur ersetzen, wenn die App beendet ist. Einfach nach der Installation neu starten. |
+| **Die App schließt sich beim Update von selbst.** | So gewollt: Der Installer kann den laufenden Programmordner nur ersetzen, wenn die App beendet ist. Danach startet sie **automatisch wieder**. |
 | **Das Setup-Fenster erscheint, ich breche es ab.** | Kein Problem — die installierte Version bleibt erhalten, und die heruntergeladene Update-Datei wird trotzdem aufgeräumt. |
 | **Der Download wirkt „eingefroren".** | Bei langsamer Leitung oder unbekannter Dateigröße läuft die Fortschrittsanzeige als unbestimmter Balken — das ist kein Fehler. Notfalls abbrechen und erneut versuchen. |
 | **Endlose „…\Config.Msi\….rbf. Error: 5"-Meldung.** | Der Installer kann auf einem Nicht-Systemlaufwerk (`D:`/`E:`) die Dateirechte nicht setzen. Im Dialog **„Als Administrator erneut versuchen?"** auf **Ja** — oder die App auf `C:` neu installieren (siehe oben). |
