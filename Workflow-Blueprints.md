@@ -147,14 +147,18 @@ sonstigen Spieldaten.
   mehrfach auf; die App zählt nur die eine maßgebliche Zeile. Selbst wenn du eine
   Log-Datei aus Versehen doppelt in den Ordner kopiert hast, wird nicht
   doppelt gezählt.
-- **Deutsches Spiel wird erkannt.** Der Text vor dem Namen — `Received Blueprint` —
-  ist der einzige Teil der Zeile, den Star Citizen übersetzt. Spielst du mit einem
-  Sprachpaket (etwa über den *SC Deutsch Launcher*), steht dort `Bauplan erhalten`.
-  Die App erkennt beide, unabhängig von Groß- und Kleinschreibung. Läuft dein Spiel
-  in einer **anderen** Sprache, findet die App vorerst nichts — dann bitte melden
-  und **eine** solche Logzeile mitschicken, dann kommt die Sprache dazu. Geraten
-  wird nicht: eine falsch geratene Übersetzung würde entweder gar nichts finden oder
-  die falschen Meldungen einsammeln.
+- **Deine Spielsprache wird aus deiner Installation gelesen.** Der Text vor dem
+  Namen — `Received Blueprint` — ist der einzige Teil der Zeile, den Star Citizen
+  übersetzt. Mit deutschem Sprachpaket (etwa über den *SC Deutsch Launcher*) steht
+  dort `Bauplan erhalten`. Die App rät das nicht, sondern schaut in den
+  Sprachdateien deiner Installation nach (`data\Localization\…\global.ini` im
+  gewählten Ordner) und weiß dadurch genau, welchen Text dein Spiel schreibt —
+  in **jeder** Sprache, auch wenn sich die Formulierung mit einem Update ändert.
+  Groß- und Kleinschreibung ist egal. Gelesen werden alle installierten Sprachen,
+  nicht nur die aktive: dein Scan reicht Monate zurück, und vielleicht hast du
+  zwischendurch umgestellt. Findet sich keine Sprachdatei — beim unveränderten
+  englischen Spiel liegt sie in einem Archiv, und ein Archivordner hat gar keine —,
+  greifen die eingebauten Texte für Englisch, Deutsch und Schweizerdeutsch.
 - **Namen mit Sonderzeichen** (Anführungszeichen, Klammern, Schrägstriche,
   Bindestriche) werden korrekt erfasst.
 - Der **Spielername** stammt aus den Login-Zeilen derselben Datei. Wird keiner
@@ -174,7 +178,7 @@ Den genauen Aufbau der Datei findest du unter **[Das JSON-Datenformat](Datenform
 | **„Bitte einen Channel-Ordner auswählen."** | Das Ordnerfeld war leer beim Klick. | Channel-Ordner eintippen oder über „Durchsuchen…" wählen. |
 | **„Ordner nicht gefunden: …"** | Der eingetippte Pfad existiert nicht. | Pfad korrigieren oder gültigen Ordner wählen. |
 | **„Keine Game.log, kein ‚logbackups'-Ordner und keine losen \*.log-Dateien gefunden."** (auch als Hinweis „Keine Logs gefunden") | Falscher Ordner gewählt. | Auf den Channel-Ordner zeigen (z. B. `…\StarCitizen\LIVE`), nicht auf das Spiel-Stammverzeichnis. Bei weggesicherten Logs direkt auf den Ordner zeigen, in dem die `*.log`-Dateien liegen. |
-| **0 Blueprints, obwohl du welche hast** | Dein Spiel läuft in einer Sprache, die die App noch nicht kennt (siehe „Deutsches Spiel wird erkannt" oben) — oder die Logs der betreffenden Sitzungen sind längst weggeräumt. | Sprache melden (mit einer Beispielzeile); ansonsten künftig regelmäßiger extrahieren. |
+| **0 Blueprints, obwohl du welche hast** | Meist sind die Logs der betreffenden Sitzungen längst weggeräumt. Seltener: die Sprachdatei deiner Installation ist älter als das Crafting und kennt den Meldungstext noch nicht. | Die Zusammenfassung nennt dir in diesem Fall die erkannte Spielsprache. Sprachpaket aktualisieren; ansonsten künftig regelmäßiger extrahieren. Bleibt es leer: melden, mit einer Beispielzeile aus der `Game.log`. |
 | **„… Log(s) übersprungen (nicht lesbar): …"** (orange, in der Zusammenfassung) | Einzelne Logs ließen sich nicht lesen (gesperrt, beschädigt). Das Ergebnis ist **trotzdem gültig**, nur unvollständig. | Star Citizen schließen (es kann Logs offen halten) und erneut ausführen, wenn du die fehlenden Logs brauchst. |
 | **„Keine Log-Datei lesbar — … Datei(en) übersprungen."** | Es wurden Logs gefunden, aber **keine** war lesbar (alle gesperrt/beschädigt). | Star Citizen schließen, Dateirechte prüfen, dann erneut versuchen. |
 | **„Fehler: …"** | Unerwarteter Fehler beim Lesen. | Die Meldung lesen; meist hilft das Schließen sperrender Programme und ein erneuter Lauf. |

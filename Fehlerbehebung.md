@@ -50,7 +50,7 @@ an — mit **Ja** bestätigen. Am zuverlässigsten ist es, die App auf dem
 | **„Keine Log-Datei lesbar — … übersprungen."** | Alle Logs gesperrt/beschädigt. Star Citizen schließen, Rechte prüfen, erneut versuchen. |
 | **„Konnte ‚…' nicht öffnen: …"** | Kein Standardprogramm für die Datei — manuell über den Pfad öffnen. |
 | **Die Zahl der Blueprints stimmt nicht mit meiner Erwartung überein.** | Jedes Blueprint wird genau einmal gezählt; doppelt kopierte Logs werden automatisch entdoppelt. HOTFIX wird mitgezählt, wenn der `LIVE`-Ordner gewählt ist. Gelesen wird nur, was noch auf der Platte liegt — Star Citizen räumt alte `logbackups` weg, und was weg ist, ist weg. |
-| **Gar keine Blueprints, obwohl ich welche erhalten habe.** | Läuft dein Spiel auf **Deutsch** (etwa über den SC Deutsch Launcher), wird das erkannt. Bei jeder **anderen** Sprache kennt die App die Meldung noch nicht und findet nichts — bitte melden und eine Beispielzeile aus der `Game.log` mitschicken. |
+| **Gar keine Blueprints, obwohl ich welche erhalten habe.** | Meist sind die Logs dieser Sitzungen längst weggeräumt. Die Spielsprache ist selten die Ursache: die App liest den Meldungstext aus den Sprachdateien deiner Installation und nennt dir in der Zusammenfassung die erkannte Sprache. Ist dein Sprachpaket älter als das Crafting, kennt es den Text noch nicht — dann aktualisieren. Bleibt es leer: melden, mit einer Beispielzeile aus der `Game.log`. |
 
 Volle Anleitung: **[Workflow: Blueprints](Workflow-Blueprints)**.
 
