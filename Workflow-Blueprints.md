@@ -21,9 +21,9 @@ an, z. B.:
 C:\Program Files\Roberts Space Industries\StarCitizen\LIVE
 ```
 
-- Existiert dieser **Standard-LIVE-Pfad** auf deinem Rechner, ist das Feld bereits
-  **vorausgefüllt**. Sonst tippst du den Pfad ein oder wählst ihn über
-  **„Durchsuchen…"**.
+- **Vorausgefüllt** ist der Ordner deines **letzten erfolgreichen Laufs**. Gab es noch
+  keinen, wird der **Standard-LIVE-Pfad** eingetragen, sofern er auf deinem Rechner
+  existiert. Sonst tippst du den Pfad ein oder wählst ihn über **„Durchsuchen…"**.
 - Ausgelesen werden die **`Game.log`** in diesem Ordner **und** alle Logs im
   Unterordner **`logbackups`** (die `Game Build(...).log`-Sicherungen vergangener
   Sitzungen).
@@ -34,8 +34,19 @@ Unter dem Feld zeigt ein **farbiger Punkt** sofort, ob der Ordner passt:
 |---|---|
 | grau – „Liest die Game.log in diesem Ordner …" | Feld noch leer (Hinweistext). |
 | 🔴 „Ordner existiert nicht." | Der Pfad ist kein vorhandener Ordner. |
-| 🟠 „Ordner gefunden, aber keine Game.log/logbackups — evtl. der falsche Ordner." | Vermutlich der falsche Ordner (z. B. das Spiel-Stammverzeichnis statt `…\LIVE`). |
+| 🟠 „Ordner gefunden, aber weder Game.log/logbackups noch \*.log-Dateien darin." | Vermutlich der falsche Ordner (z. B. das Spiel-Stammverzeichnis statt `…\LIVE`). |
 | 🟢 „Gültiger Channel-Ordner (… erkannt)." | Alles in Ordnung. |
+| 🟢 „Archivordner mit N losen Log-Datei(en) …" | Ein Ordner mit weggesicherten Logs — siehe unten. |
+
+> **Archivordner: eigene Log-Sicherungen auslesen.** Star Citizen räumt seinen
+> `logbackups`-Ordner irgendwann selbst auf. Wer seine Logs vorher wegkopiert — oder
+> die Sicherungen von einem zweiten Rechner holt —, hat am Ende einen Ordner voller
+> loser `Game Build(...).log`-Dateien, ohne `Game.log` und ohne `logbackups`
+> darunter. Genau den kannst du direkt wählen: Fehlen beide üblichen Formen, liest
+> die App stattdessen die losen `*.log`-Dateien, die **direkt** in diesem Ordner
+> liegen. Sie geht dabei bewusst **nicht** in Unterordner — auf dein
+> `StarCitizen`-Stammverzeichnis zu zeigen löst also keinen Rundumschlag über alle
+> Channels aus.
 
 > **HOTFIX wird automatisch mitgenommen.** Wählst du den `LIVE`-Ordner und es gibt
 > daneben einen `HOTFIX`-Ordner mit Logs, erscheint zusätzlich der Hinweis
@@ -94,6 +105,13 @@ Nach dem Lauf zeigt die App eine Übersicht:
 - rechts die **zuletzt erhaltenen Blueprints** (neueste zuerst, mit Kategorie und
   Zeitpunkt).
 
+> **Hinweis zur Reichweite.** Unter der Erfolgsmeldung steht: *„Gelesen wurde, was
+> noch auf der Platte liegt: Star Citizen räumt alte Logs weg."* Das ist keine
+> Floskel — die App kann nur sehen, was die Logs noch hergeben. Ein Blueprint aus
+> einer Sitzung, deren Log das Spiel inzwischen gelöscht hat, taucht **nie wieder**
+> auf. Wer regelmäßig extrahiert (oder seine Logs wegsichert und später als
+> **Archivordner** einliest), verliert nichts.
+
 ### Ergebnis sichern — du hast die Wahl
 
 Unten stehen zwei Aktionen:
@@ -129,6 +147,14 @@ sonstigen Spieldaten.
   mehrfach auf; die App zählt nur die eine maßgebliche Zeile. Selbst wenn du eine
   Log-Datei aus Versehen doppelt in den Ordner kopiert hast, wird nicht
   doppelt gezählt.
+- **Deutsches Spiel wird erkannt.** Der Text vor dem Namen — `Received Blueprint` —
+  ist der einzige Teil der Zeile, den Star Citizen übersetzt. Spielst du mit einem
+  Sprachpaket (etwa über den *SC Deutsch Launcher*), steht dort `Bauplan erhalten`.
+  Die App erkennt beide, unabhängig von Groß- und Kleinschreibung. Läuft dein Spiel
+  in einer **anderen** Sprache, findet die App vorerst nichts — dann bitte melden
+  und **eine** solche Logzeile mitschicken, dann kommt die Sprache dazu. Geraten
+  wird nicht: eine falsch geratene Übersetzung würde entweder gar nichts finden oder
+  die falschen Meldungen einsammeln.
 - **Namen mit Sonderzeichen** (Anführungszeichen, Klammern, Schrägstriche,
   Bindestriche) werden korrekt erfasst.
 - Der **Spielername** stammt aus den Login-Zeilen derselben Datei. Wird keiner
@@ -147,7 +173,8 @@ Den genauen Aufbau der Datei findest du unter **[Das JSON-Datenformat](Datenform
 |---|---|---|
 | **„Bitte einen Channel-Ordner auswählen."** | Das Ordnerfeld war leer beim Klick. | Channel-Ordner eintippen oder über „Durchsuchen…" wählen. |
 | **„Ordner nicht gefunden: …"** | Der eingetippte Pfad existiert nicht. | Pfad korrigieren oder gültigen Ordner wählen. |
-| **„Keine Game.log und kein ‚logbackups'-Ordner im Channel-Ordner gefunden."** (auch als Hinweis „Keine Logs gefunden") | Falscher Ordner gewählt. | Auf den Channel-Ordner zeigen (z. B. `…\StarCitizen\LIVE`), nicht auf das Spiel-Stammverzeichnis. |
+| **„Keine Game.log, kein ‚logbackups'-Ordner und keine losen \*.log-Dateien gefunden."** (auch als Hinweis „Keine Logs gefunden") | Falscher Ordner gewählt. | Auf den Channel-Ordner zeigen (z. B. `…\StarCitizen\LIVE`), nicht auf das Spiel-Stammverzeichnis. Bei weggesicherten Logs direkt auf den Ordner zeigen, in dem die `*.log`-Dateien liegen. |
+| **0 Blueprints, obwohl du welche hast** | Dein Spiel läuft in einer Sprache, die die App noch nicht kennt (siehe „Deutsches Spiel wird erkannt" oben) — oder die Logs der betreffenden Sitzungen sind längst weggeräumt. | Sprache melden (mit einer Beispielzeile); ansonsten künftig regelmäßiger extrahieren. |
 | **„… Log(s) übersprungen (nicht lesbar): …"** (orange, in der Zusammenfassung) | Einzelne Logs ließen sich nicht lesen (gesperrt, beschädigt). Das Ergebnis ist **trotzdem gültig**, nur unvollständig. | Star Citizen schließen (es kann Logs offen halten) und erneut ausführen, wenn du die fehlenden Logs brauchst. |
 | **„Keine Log-Datei lesbar — … Datei(en) übersprungen."** | Es wurden Logs gefunden, aber **keine** war lesbar (alle gesperrt/beschädigt). | Star Citizen schließen, Dateirechte prüfen, dann erneut versuchen. |
 | **„Fehler: …"** | Unerwarteter Fehler beim Lesen. | Die Meldung lesen; meist hilft das Schließen sperrender Programme und ein erneuter Lauf. |

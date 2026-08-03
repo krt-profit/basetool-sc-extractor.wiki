@@ -53,15 +53,23 @@ Nutzungsdaten** gesendet. Ohne Internet passiert nichts (siehe **[Updates](Updat
 
 ## Was auf der Festplatte gespeichert wird
 
-Die App ist bewusst **zustandslos** und speichert standardmäßig **keine**
-Einstellungen (auch die Sprachwahl und Fenstergröße werden nicht gemerkt). Erst die
-Funktion **„An Basetool senden"** legt zwei benutzerbezogene Dinge an — **außerhalb**
-des Programmordners:
+Die App hält sich bewusst **kurz**: Sprachwahl und Fenstergröße werden nicht
+gemerkt, und im **Programmordner** landet **nichts** — deshalb bleibt die
+Deinstallation restlos. Was sie sich merkt, liegt in einer einzigen kleinen Datei
+**außerhalb** des Programmordners:
 
 | Was | Ort | Inhalt | Geheimnis? |
 |---|---|---|---|
-| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Einwilligung zum Senden + Ziel-Adresse | nein |
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | zuletzt genutzter Channel-Ordner (Pfad) sowie — erst nach dem ersten Senden — die Einwilligung zum Senden und die Ziel-Adresse | nein |
 | Auffrischungs-Token | Windows-**Anmeldeinformations-Manager** (Eintrag „Basetool SC Extractor") | gemerkte Anmeldung, DPAPI-geschützt, pro Benutzer | ja (geschützt) |
+
+> **Zum Ordnerpfad:** Damit das Feld beim nächsten Start vorausgefüllt ist, merkt
+> sich die App den Ordner deines letzten erfolgreichen Laufs. Ein solcher Pfad kann
+> deinen Windows-Benutzernamen enthalten (`C:\Users\…`). Er bleibt **auf deinem
+> Rechner** — in die gesendete JSON geht der ausgelesene Quellordner ohnehin nur als
+> Teil des Exports ein, den du selbst auslöst. Wer die Datei loswerden will, löscht
+> `%APPDATA%\Basetool SC Extractor\config.json`; die App legt sie beim nächsten
+> erfolgreichen Lauf neu an.
 
 Außerdem liegen deine **selbst exportierten JSON-Dateien** dort, wo du sie
 gespeichert hast (Standard für Blueprints: `Dokumente\blueprints.json`).

@@ -34,7 +34,7 @@ exportiert (bzw. gesendet) wird.
       "player": "greluc",                         // Empfänger (oder null)
       "notificationId": 19,                       // In-Game-Notification-Index (oder null)
       "queueSize": 2,                             // gemeldete Queue-Größe (oder null)
-      "gameBuild": "11518367",                    // SC-Build-Nr. aus dem Dateinamen (oder null)
+      "gameBuild": "11518367",                    // SC-Build-Nr. aus Dateiname bzw. Log-Kopf (oder null)
       "sourceFile": "Game Build(11518367) 26 Mar 26 (17 24 58).log"
     }
     // … chronologisch sortiert …
@@ -59,6 +59,13 @@ exportiert (bzw. gesendet) wird.
 **`productName`** und **`receivedAt`** sind immer vorhanden; **`player`**,
 **`notificationId`**, **`queueSize`** und **`gameBuild`** können `null` sein, wenn
 das Log sie nicht hergibt.
+
+> **Woher `gameBuild` kommt.** Die gesicherten Logs tragen die Build-Nummer im
+> Dateinamen (`Game Build(11518367) ….log`). Die **laufende** `Game.log` trägt sie
+> dort nicht — für sie liest die App die Nummer aus der ersten Zeile des Logs, in der
+> Star Citizen vermerkt, unter welchem Namen die Datei später gesichert wird. Dadurch
+> haben auch die Blueprints aus deiner **letzten Sitzung** eine Build-Nummer. Steht
+> die Nummer an beiden Stellen, gewinnt der Dateiname.
 
 **Kategorien** (`category`) werden heuristisch aus dem Namen abgeleitet — das Log
 nennt keine Kategorie:

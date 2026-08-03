@@ -54,18 +54,19 @@ werden aber von der Deinstallation **nicht** angefasst:
 
 | Übrig bleibt | Wo es liegt | Was es ist |
 |---|---|---|
-| **`config.json`** | `%APPDATA%\Basetool SC Extractor\config.json` | Kein Geheimnis — nur die Einwilligung zum Senden und die Ziel-Adresse. |
+| **`config.json`** | `%APPDATA%\Basetool SC Extractor\config.json` | Kein Geheimnis — der zuletzt genutzte Channel-Ordner und, falls du gesendet hast, die Einwilligung sowie die Ziel-Adresse. |
 | **Auffrischungs-Token** (Refresh Token) | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer), damit du nicht jedes Mal neu bestätigen musst. |
 
-> Nutzt du „An Basetool senden" **nie**, entstehen diese beiden Dateien gar nicht
-> erst — dann ist nach der Deinstallation wirklich alles weg.
+> Den **Token** gibt es nur, wenn du „An Basetool senden" genutzt hast — sonst
+> entsteht er gar nicht erst. Die **`config.json`** entsteht, sobald ein Lauf
+> erfolgreich war (sie merkt sich den Ordner fürs nächste Mal).
 
 #### So entfernst du auch diese beiden Reste
 
 | Rest | So wirst du ihn los |
 |---|---|
 | **Auffrischungs-Token** | **Empfohlen:** In der noch laufenden App auf der **Start**-Seite **„Vom Basetool trennen"** klicken — das zieht die Anmeldung serverseitig zurück **und** löscht sie lokal. Alternativ: den Eintrag **„Basetool SC Extractor"** direkt im Windows-Anmeldeinformations-Manager löschen. |
-| **`config.json`** | Den Ordner `%APPDATA%\Basetool SC Extractor\` manuell löschen. (Harmlos, kann auch liegen bleiben.) |
+| **`config.json`** | Den Ordner `%APPDATA%\Basetool SC Extractor\` manuell löschen. (Harmlos, kann auch liegen bleiben — enthält aber den zuletzt genutzten Ordnerpfad, der deinen Windows-Benutzernamen tragen kann.) |
 
 Mehr dazu: **[An Basetool senden](An-Basetool-senden)** und
 **[Datenschutz & lokale Verarbeitung](Datenschutz)**.

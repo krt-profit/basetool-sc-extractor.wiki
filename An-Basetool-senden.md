@@ -110,7 +110,7 @@ Programmordners ab:
 
 | Datei | Ort | Inhalt |
 |---|---|---|
-| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung und die Ziel-Adresse — **kein Geheimnis**. |
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. |
 | Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer). |
 
 Beides bleibt bei einer Deinstallation **erhalten** — wie du es entfernst, steht

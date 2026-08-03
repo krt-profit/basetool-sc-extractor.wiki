@@ -15,8 +15,9 @@ Warnt SmartScreen, über **„Weitere Informationen" → „Trotzdem ausführen"
 Ein separates Java ist **nicht** nötig (siehe **[Installation](Installation)**).
 
 **Meine Sprache/Fenstergröße wird nicht gemerkt.**
-So gewollt — die App speichert bewusst keine Einstellungen und startet immer auf
-Deutsch (siehe **[Bedienung](Bedienung)**).
+So gewollt — die App startet immer auf Deutsch und in Standardgröße (siehe
+**[Bedienung](Bedienung)**). Gemerkt wird nur der zuletzt genutzte Channel-Ordner,
+damit du ihn nicht jedes Mal neu suchst.
 
 **Es erscheint kein Update-Banner.**
 Du bist entweder aktuell, oder es gibt keine fertige neuere Version, oder keine
@@ -44,11 +45,12 @@ an — mit **Ja** bestätigen. Am zuverlässigsten ist es, die App auf dem
 | Meldung / Situation | Lösung |
 |---|---|
 | **„Bitte einen Channel-Ordner auswählen."** / **„Ordner nicht gefunden: …"** | Gültigen Channel-Ordner wählen (z. B. `…\StarCitizen\LIVE`). |
-| **„Keine Game.log und kein ‚logbackups'-Ordner …"** / „Keine Logs gefunden" | Falscher Ordner — auf den **Channel**-Ordner zeigen, nicht aufs Spiel-Stammverzeichnis. |
+| **„Keine Game.log, kein ‚logbackups'-Ordner und keine losen \*.log-Dateien gefunden."** / „Keine Logs gefunden" | Falscher Ordner — auf den **Channel**-Ordner zeigen, nicht aufs Spiel-Stammverzeichnis. Weggesicherte Logs: direkt auf den Ordner mit den `*.log`-Dateien zeigen (Archivordner). |
 | **„… Log(s) übersprungen (nicht lesbar): …"** (orange) | Ergebnis ist gültig, nur unvollständig. Star Citizen schließen (hält Logs offen) und erneut ausführen. |
 | **„Keine Log-Datei lesbar — … übersprungen."** | Alle Logs gesperrt/beschädigt. Star Citizen schließen, Rechte prüfen, erneut versuchen. |
 | **„Konnte ‚…' nicht öffnen: …"** | Kein Standardprogramm für die Datei — manuell über den Pfad öffnen. |
-| **Die Zahl der Blueprints stimmt nicht mit meiner Erwartung überein.** | Jedes Blueprint wird genau einmal gezählt; doppelt kopierte Logs werden automatisch entdoppelt. HOTFIX wird mitgezählt, wenn der `LIVE`-Ordner gewählt ist. |
+| **Die Zahl der Blueprints stimmt nicht mit meiner Erwartung überein.** | Jedes Blueprint wird genau einmal gezählt; doppelt kopierte Logs werden automatisch entdoppelt. HOTFIX wird mitgezählt, wenn der `LIVE`-Ordner gewählt ist. Gelesen wird nur, was noch auf der Platte liegt — Star Citizen räumt alte `logbackups` weg, und was weg ist, ist weg. |
+| **Gar keine Blueprints, obwohl ich welche erhalten habe.** | Läuft dein Spiel auf **Deutsch** (etwa über den SC Deutsch Launcher), wird das erkannt. Bei jeder **anderen** Sprache kennt die App die Meldung noch nicht und findet nichts — bitte melden und eine Beispielzeile aus der `Game.log` mitschicken. |
 
 Volle Anleitung: **[Workflow: Blueprints](Workflow-Blueprints)**.
 
