@@ -11,8 +11,9 @@ ausgeliefert und installiert sich wie jedes normale Windows-Programm.
 - **Kein separates Java/JRE nötig** — die passende Laufzeit ist im Installer
   enthalten. Du musst nichts zusätzlich installieren, um die App zu starten.
 - **Keine Administratorrechte nötig** — die Installation erfolgt pro Benutzer.
-- Etwa **70 MB freier Speicher** (die MSI ist ~60 MB, das installierte Programm
-  inkl. mitgelieferter Laufzeit etwas mehr).
+- Etwa **300 MB freier Speicher**: die MSI ist ~110 MB, das installierte Programm
+  belegt inkl. mitgelieferter Java-Laufzeit und der eingebauten OCR-Modelle ~185 MB.
+  Die MSI selbst kannst du nach der Installation löschen.
 
 > Der **Blueprints**-Workflow funktioniert sofort nach der Installation. Der
 > **Refinery**-Workflow benötigt zusätzlich die kostenlose Software **Ollama** und
@@ -35,10 +36,13 @@ ausgeliefert und installiert sich wie jedes normale Windows-Programm.
 
 Die App startest du anschließend über die Desktop-Verknüpfung oder das Startmenü.
 
-> **Warnung von Windows SmartScreen?** Bei wenig verbreiteten Programmen zeigt
-> Windows manchmal „Der Computer wurde durch Windows geschützt". Über **„Weitere
-> Informationen" → „Trotzdem ausführen"** lässt sich der Installer starten. Lade
-> die MSI nur von der offiziellen
+> **Warnung von Windows SmartScreen oder Defender?** Die MSI ist nicht signiert, also
+> für Windows bei jeder Version eine unbekannte Datei — SmartScreen zeigt dann „Der
+> Computer wurde durch Windows geschützt" (**„Weitere Informationen" → „Trotzdem
+> ausführen"**), und Defender meldet gelegentlich einen Fehlalarm. Wie du deine Datei
+> selbst überprüfst — VirusTotal-Bericht, Prüfsumme, Herkunftsnachweis —, steht unter
+> **[Virenwarnung & Echtheit prüfen](Virenwarnung-und-Echtheit)**. Lade die MSI nur von
+> der offiziellen
 > [GitHub-Releases-Seite](https://github.com/krt-profit/basetool-sc-extractor/releases).
 
 ---
@@ -98,4 +102,4 @@ lautlos.
 
 ---
 
-*Weiter:* **[Bedienung & Grundlagen](Bedienung)** · **[Workflow: Blueprints](Workflow-Blueprints)** · **[Updates](Updates)**
+*Weiter:* **[Bedienung & Grundlagen](Bedienung)** · **[Workflow: Blueprints](Workflow-Blueprints)** · **[Updates](Updates)** · **[Virenwarnung & Echtheit](Virenwarnung-und-Echtheit)**

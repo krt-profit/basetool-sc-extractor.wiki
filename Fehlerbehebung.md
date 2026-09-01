@@ -14,6 +14,14 @@ Lade die MSI nur von der offiziellen
 Warnt SmartScreen, über **„Weitere Informationen" → „Trotzdem ausführen"** starten.
 Ein separates Java ist **nicht** nötig (siehe **[Installation](Installation)**).
 
+**Defender meldet einen Virus (`Trojan:Script/Wacatac.H!ml`).**
+Ein bekannter **Fehlalarm**: Die MSI ist nicht signiert und enthält die dokumentierte
+Update-Routine (ein PowerShell-Schnipsel, der `msiexec` startet und aufräumt) — für
+einen ML-Klassifikator sieht das nach einem Dropper aus. Prüfe die Datei selbst nach:
+VirusTotal-Bericht, **SHA-256-Prüfsumme** und **Herkunftsnachweis** stehen in den
+Release-Notes, die Anleitung dazu unter
+**[Virenwarnung & Echtheit prüfen](Virenwarnung-und-Echtheit)**.
+
 **Meine Sprache/Fenstergröße wird nicht gemerkt.**
 So gewollt — die App startet immer auf Deutsch und in Standardgröße (siehe
 **[Bedienung](Bedienung)**). Gemerkt wird nur der zuletzt genutzte Channel-Ordner,
@@ -109,6 +117,9 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 | **„the request was denied"** | Im Browser **bestätigen** (mit dem richtigen Konto). |
 | **„could not reach the basetool: …"** | Verbindung/Firewall prüfen; sonst „Stattdessen als JSON speichern" und manuell hochladen. |
 | **„the basetool rejected the upload (HTTP …)"** | Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
+| **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Uhr synchronisieren: **Einstellungen → Zeit und Sprache → Datum und Uhrzeit → „Jetzt synchronisieren"**, dann erneut senden. Die Anmeldung akzeptiert nur ein Zeitfenster von wenigen Sekunden. |
+| **„Versand abgelehnt: … nur von freigegebenen Programmen …"** | Eine **offizielle** Version von der Releases-Seite verwenden (ein Fork mit geänderter Kennung wird abgelehnt); bleibt es dabei, @greluc melden. |
+| **„… zusätzliches Sicherheitsverfahren (DPoP-Nonce) …"** | Kein Bedienfehler und nicht durch Wiederholen behebbar — @greluc melden. Bis dahin JSON exportieren und manuell importieren. |
 | **Browser öffnet nicht.** | **„Browser erneut öffnen"** klicken; sonst abbrechen und JSON speichern + manuell importieren. |
 | **Ich will die gemerkte Anmeldung löschen.** | Start → **„Vom Basetool trennen"**. |
 | **Ich will die Einwilligungs-Abfrage zurück.** | `%APPDATA%\Basetool SC Extractor\config.json` löschen. |
@@ -138,6 +149,11 @@ Refinery: `RefineryExtract.json` neben deinem Screenshot-Ordner.
 **Lässt sich die App restlos entfernen?**
 Ja — siehe **[Deinstallation](Deinstallation)**. Nur deine eigenen Daten
 (exportierte JSON, gemerkte Anmeldung, Einwilligung) bleiben bewusst stehen.
+
+**Wie kann ich sicher sein, dass meine heruntergeladene Datei echt ist?**
+Über die **SHA-256-Prüfsumme** oder den **signierten Herkunftsnachweis** aus den
+Release-Notes — beides in einer Zeile prüfbar, siehe
+**[Virenwarnung & Echtheit prüfen](Virenwarnung-und-Echtheit)**.
 
 ---
 

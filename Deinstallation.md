@@ -24,7 +24,7 @@ entfernt:
 
 | Artefakt | Nach der Deinstallation |
 |---|---|
-| Programmordner `%LOCALAPPDATA%\Basetool SC Extractor\` (inkl. mitgelieferter Java-Laufzeit, ~515 Dateien) | **entfernt** |
+| Programmordner `%LOCALAPPDATA%\Basetool SC Extractor\` (inkl. mitgelieferter Java-Laufzeit und OCR-Modellen, ~220 Dateien / ~185 MB) | **entfernt** |
 | Startmenü-Gruppe „Basetool" inkl. Verknüpfung | **entfernt** |
 | Desktop-Verknüpfung | **entfernt** |
 | Eintrag in „Apps & Features" / Registry | **entfernt** |

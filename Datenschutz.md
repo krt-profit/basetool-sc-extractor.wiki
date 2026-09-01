@@ -24,7 +24,7 @@ und was wo gespeichert wird.
 | `Game.log` und `logbackups` | werden nur **gelesen**, nie verändert, nie gesendet. |
 | Refinery-**Screenshots** | werden nur lokal ausgewertet; sie verlassen den Rechner **zu keinem Zeitpunkt**. |
 | Die **KI-Auswertung** (Ollama) | läuft komplett lokal auf deiner Hardware. Es gibt **keinen** Cloud-Modus. |
-| Die **Texterkennung (OCR)** | ist in der App eingebaut und läuft lokal. |
+| Die **Texterkennung (OCR)** | ist in der App eingebaut (mitgelieferte Modelle) und läuft lokal — ohne Netzwerkzugriff. |
 
 ---
 
@@ -95,6 +95,14 @@ Daten aber bewusst stehen — siehe **[Deinstallation](Deinstallation)**.
 - **Anmeldung:** über ein Standard-Anmeldeverfahren (OAuth2 Device-Grant) bei deinem
   Basetool-Konto; die App speichert **kein** Passwort, nur den geschützten
   Auffrischungs-Token.
+- **Bindung an deinen Rechner:** Der Token ist an einen privaten Schlüssel gebunden,
+  den die App lokal erzeugt und im selben geschützten Eintrag ablegt (Verfahren
+  **DPoP**, RFC 9449). Jede Anfrage wird damit signiert — **eine Kopie des Tokens
+  allein nützt niemandem etwas**. Der Schlüssel verlässt deinen Rechner nie.
+- **Systemuhr:** Weil diese Signatur einen Zeitstempel enthält, akzeptiert der Server
+  sie nur in einem Fenster von wenigen Sekunden. Geht deine Uhr deutlich falsch,
+  scheitert die Anmeldung mit einem entsprechenden Hinweis (siehe
+  **[An Basetool senden](An-Basetool-senden)**).
 
 ---
 

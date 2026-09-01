@@ -47,7 +47,9 @@ Ein Klick startet die folgende Abfolge — du musst nichts weiter tun:
 2. **Prüfen.** Die heruntergeladene Datei wird über **Dateigröße** und — sofern
    GitHub eine Prüfsumme liefert — über die **SHA-256-Checksumme** verifiziert.
    Ist die Datei unvollständig oder beschädigt, wird sie verworfen und das Banner
-   wechselt in den Fehlerzustand.
+   wechselt in den Fehlerzustand. Dieselbe Prüfsumme steht in den Release-Notes, du
+   kannst sie also auch selbst nachrechnen — siehe
+   **[Virenwarnung & Echtheit prüfen](Virenwarnung-und-Echtheit)**.
 3. **Installieren & Beenden.** Das Banner zeigt **„Installer gestartet — die App
    wird jetzt beendet…"**. Die App **schließt sich**, damit der Installer den
    Programmordner ersetzen kann.
@@ -118,4 +120,4 @@ Windows-Installer. Scheitert dieser Schritt, zeigt der Installer-Helfer einen Di
 
 ---
 
-*Siehe auch:* **[Installation](Installation)** · **[Datenschutz](Datenschutz)** · **[Fehlerbehebung & FAQ](Fehlerbehebung)**
+*Siehe auch:* **[Installation](Installation)** · **[Virenwarnung & Echtheit](Virenwarnung-und-Echtheit)** · **[Datenschutz](Datenschutz)** · **[Fehlerbehebung & FAQ](Fehlerbehebung)**

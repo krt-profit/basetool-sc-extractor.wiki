@@ -35,7 +35,8 @@ Screenshots oder Log-Dateien**.
 ## Schnellstart
 
 1. **[Installieren](Installation)** — die MSI-Datei doppelklicken, dem Assistenten
-   folgen (keine Administratorrechte nötig, kein separates Java).
+   folgen (keine Administratorrechte nötig, kein separates Java). Meldet sich dabei
+   Windows Defender oder SmartScreen: **[Virenwarnung & Echtheit](Virenwarnung-und-Echtheit)**.
 2. App starten → auf der Start-Seite einen Workflow wählen:
    - **[Blueprints](Workflow-Blueprints)** — Channel-Ordner wählen, *Blueprints
      extrahieren* klicken, fertig.
@@ -50,6 +51,8 @@ Screenshots oder Log-Dateien**.
 ### Installation & Wartung
 - **[Installation](Installation)** — Installieren, Voraussetzungen, Upgrades.
 - **[Updates](Updates)** — Automatische Update-Prüfung und wie sie funktioniert.
+- **[Virenwarnung & Echtheit prüfen](Virenwarnung-und-Echtheit)** — Warum Defender
+  manchmal warnt, und wie du deine Datei selbst überprüfst.
 - **[Deinstallation](Deinstallation)** — Restlos entfernen; was bewusst erhalten bleibt.
 
 ### Bedienung

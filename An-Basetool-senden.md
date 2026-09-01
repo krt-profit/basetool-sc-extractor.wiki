@@ -111,7 +111,13 @@ Programmordners ab:
 | Datei | Ort | Inhalt |
 |---|---|---|
 | `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. |
-| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer). |
+| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer) — **zusammen mit einem privaten Schlüssel**, an den sie gebunden ist. |
+
+> **Warum der Schlüssel dabei liegt:** Die gemerkte Anmeldung ist an einen privaten
+> Schlüssel gebunden, den die App auf deinem Rechner erzeugt (Verfahren **DPoP**, RFC
+> 9449). Jede Anfrage wird zusätzlich mit diesem Schlüssel signiert — **eine Kopie des
+> Tokens allein ist damit wertlos**. Genau deshalb liegen beide in **einem** geschützten
+> Eintrag: ohne den Schlüssel lässt sich das Token gar nicht einlösen.
 
 Beides bleibt bei einer Deinstallation **erhalten** — wie du es entfernst, steht
 unter **[Deinstallation](Deinstallation)**.
@@ -133,6 +139,9 @@ Die häufigsten Fälle:
 | **„could not reach the basetool: …"** | Keine Verbindung zum Server (Netz, DNS, Firewall). | Internetverbindung/Firewall prüfen, erneut versuchen — oder JSON speichern und manuell hochladen. |
 | **„the basetool rejected the upload (HTTP …)"** bzw. eine Server-Meldung | Der Server hat die Daten abgelehnt (z. B. Prüf-/Kontingentgrund). | Die Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
 | **„device-authorization request failed: …"** | Der Anmeldeserver war nicht erreichbar. | Verbindung prüfen, später erneut versuchen. |
+| **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Die Anmeldung wird nur in einem **Zeitfenster von wenigen Sekunden** akzeptiert (die App signiert jede Anfrage mit einem Zeitstempel). Geht deine Uhr zu weit falsch, schlägt schon die Anmeldung fehl. | Unter **Einstellungen → Zeit und Sprache → Datum und Uhrzeit** die Uhr synchronisieren („Jetzt synchronisieren"), dann erneut senden. |
+| **„Versand abgelehnt: Das Basetool nimmt Daten nur von freigegebenen Programmen an …"** | Diese Programmversion steht nicht auf der serverseitigen Freigabeliste (z. B. ein selbst gebauter Fork mit geänderter Kennung). Ein erneuter Versuch ändert daran nichts. | Eine **offizielle Version** von der [Releases-Seite](https://github.com/krt-profit/basetool-sc-extractor/releases) verwenden; bleibt es dabei, @greluc melden. |
+| **„Der Server verlangt ein zusätzliches Sicherheitsverfahren (DPoP-Nonce) …"** | Der Server fordert einen Handshake, den diese Version nicht beherrscht. Kein Bedienfehler und durch Wiederholen nicht behebbar. | @greluc melden — das braucht eine neue Version des Extractors. Bis dahin: **„Als JSON exportieren"** und manuell importieren. |
 
 > **Browser öffnet nicht?** Hat dein System keinen funktionierenden Standardbrowser,
 > kann die automatische Anmeldung hängen. Workaround: abbrechen und stattdessen **„Als

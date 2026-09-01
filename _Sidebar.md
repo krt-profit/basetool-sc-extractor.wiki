@@ -5,6 +5,7 @@
 **Installation & Wartung**
 - [Installation](Installation)
 - [Updates](Updates)
+- [Virenwarnung & Echtheit](Virenwarnung-und-Echtheit)
 - [Deinstallation](Deinstallation)
 
 **Bedienung**
