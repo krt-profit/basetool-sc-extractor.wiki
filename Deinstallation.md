@@ -24,7 +24,7 @@ entfernt:
 
 | Artefakt | Nach der Deinstallation |
 |---|---|
-| Programmordner `%LOCALAPPDATA%\Basetool SC Extractor\` (inkl. mitgelieferter Java-Laufzeit und OCR-Modellen, ~220 Dateien / ~185 MB) | **entfernt** |
+| Programmordner `%LOCALAPPDATA%\Basetool SC Extractor\` (inkl. mitgelieferter Java-Laufzeit und OCR-Modellen, ~220 Dateien / ~200 MB) | **entfernt** |
 | Startmenü-Gruppe „Basetool" inkl. Verknüpfung | **entfernt** |
 | Desktop-Verknüpfung | **entfernt** |
 | Eintrag in „Apps & Features" / Registry | **entfernt** |
@@ -45,16 +45,16 @@ für Blueprints: `Dokumente\blueprints.json`), liegen am von dir gewählten Ort 
 werden bei der Deinstallation **absichtlich nicht** gelöscht. **Das sind deine
 Daten, kein Programm-Rest.** Du kannst sie behalten oder selbst löschen.
 
-### 2. Nur falls du „An Basetool senden" genutzt hast
+### 2. Was die App sich gemerkt hat
 
-Erst **sobald** du den Knopf **„An Basetool senden"** verwendet hast, legt die App
-zwei benutzerbezogene Dinge **außerhalb** des Programmordners ab. Der
-Programmordner bleibt dadurch weiterhin restlos entfernbar — diese beiden Dinge
-werden aber von der Deinstallation **nicht** angefasst:
+Nach einem erfolgreichen Blueprint-Lauf bzw. sobald du **„An Basetool senden"**
+verwendet hast, legt die App bis zu zwei benutzerbezogene Dinge **außerhalb** des
+Programmordners ab. Der Programmordner bleibt dadurch weiterhin restlos entfernbar —
+diese beiden Dinge werden aber von der Deinstallation **nicht** angefasst:
 
 | Übrig bleibt | Wo es liegt | Was es ist |
 |---|---|---|
-| **`config.json`** | `%APPDATA%\Basetool SC Extractor\config.json` | Kein Geheimnis — der zuletzt genutzte Channel-Ordner und, falls du gesendet hast, die Einwilligung sowie die Ziel-Adresse. |
+| **`config.json`** | `%APPDATA%\Basetool SC Extractor\config.json` | Kein Geheimnis — der zuletzt genutzte Channel-Ordner, die Ziel-Adresse und ob du dem Senden zugestimmt hast. |
 | **Auffrischungs-Token** (Refresh Token) | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer), damit du nicht jedes Mal neu bestätigen musst. |
 
 > Den **Token** gibt es nur, wenn du „An Basetool senden" genutzt hast — sonst

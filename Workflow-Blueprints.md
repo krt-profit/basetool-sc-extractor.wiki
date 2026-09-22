@@ -130,6 +130,15 @@ Mit **„Erneut"** kehrst du zu Schritt 1 zurück (deine Eingaben bleiben erhalt
 > auf **„Als JSON exportieren"** klickst (oder „An Basetool senden" nutzt). Auslesen
 > heißt also noch nicht: Datei gespeichert.
 
+### Gespeicherte Datei von Hand ins Basetool bringen
+
+Hast du „Als JSON exportieren" gewählt, importierst du die Datei im Basetool unter
+**Meine Blueprints → „JSON importieren"**. Dort siehst du erst eine Vorschau und
+entscheidest, welche Zeilen übernommen werden — siehe
+[Persönliches Inventar](https://github.com/krt-profit/basetool/wiki/Persoenliches-Inventar)
+im Basetool-Handbuch. Die Android-App kann dieselbe Datei unter **Mein Inventar →
+Blueprints → „Blueprints importieren"** einlesen.
+
 ---
 
 ## Was genau ausgelesen wird (Hintergrund)

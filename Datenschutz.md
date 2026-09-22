@@ -55,12 +55,11 @@ Nutzungsdaten** gesendet. Ohne Internet passiert nichts (siehe **[Updates](Updat
 
 Die App hält sich bewusst **kurz**: Sprachwahl und Fenstergröße werden nicht
 gemerkt, und im **Programmordner** landet **nichts** — deshalb bleibt die
-Deinstallation restlos. Was sie sich merkt, liegt in einer einzigen kleinen Datei
-**außerhalb** des Programmordners:
+Deinstallation restlos. Was sie sich merkt, liegt **außerhalb** des Programmordners:
 
 | Was | Ort | Inhalt | Geheimnis? |
 |---|---|---|---|
-| `config.json` | `%APPDATA%\Basetool SC Extractor\` | zuletzt genutzter Channel-Ordner (Pfad) sowie — erst nach dem ersten Senden — die Einwilligung zum Senden und die Ziel-Adresse | nein |
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | zuletzt genutzter Channel-Ordner (Pfad), die Ziel-Adresse und ob du dem Senden zugestimmt hast. Entsteht beim ersten erfolgreichen Blueprint-Lauf oder beim ersten Senden. | nein |
 | Auffrischungs-Token | Windows-**Anmeldeinformations-Manager** (Eintrag „Basetool SC Extractor") | gemerkte Anmeldung, DPAPI-geschützt, pro Benutzer | ja (geschützt) |
 
 > **Zum Ordnerpfad:** Damit das Feld beim nächsten Start vorausgefüllt ist, merkt
@@ -93,7 +92,9 @@ Daten aber bewusst stehen — siehe **[Deinstallation](Deinstallation)**.
 - **Ziel-Adresse (Standard):** `https://ingest.profit-base.online`.
 - **Verbindung:** immer verschlüsselt (HTTPS).
 - **Anmeldung:** über ein Standard-Anmeldeverfahren (OAuth2 Device-Grant) bei deinem
-  Basetool-Konto; die App speichert **kein** Passwort, nur den geschützten
+  Basetool-Konto, beim Anmeldedienst unter `https://profit-base.online/auth` (seit
+  14.09.2026; vorher eigener Hostname, deshalb brauchen Versionen vor 2.9.1 ein
+  Update). Die App speichert **kein** Passwort, nur den geschützten
   Auffrischungs-Token.
 - **Bindung an deinen Rechner:** Der Token ist an einen privaten Schlüssel gebunden,
   den die App lokal erzeugt und im selben geschützten Eintrag ablegt (Verfahren

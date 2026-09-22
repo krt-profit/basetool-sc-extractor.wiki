@@ -15,7 +15,7 @@ exportiert (bzw. gesendet) wird.
 {
   "schemaVersion": 1,
   "tool": "Basetool SC Extractor",
-  "toolVersion": "1.2.0",
+  "toolVersion": "2.9.1",
   "generatedAt": "2026-05-30T21:39:45Z",   // wann der Export erzeugt wurde (UTC)
   "sourceFolder": "…\\StarCitizen\\LIVE",   // der gewählte Channel-Ordner
   "additionalSourceFolders": [               // zusätzlich gescannte Ordner (z. B. HOTFIX);
@@ -24,14 +24,14 @@ exportiert (bzw. gesendet) wird.
   "logFilesScanned": 424,                    // erfolgreich gelesene Logs (übersprungene zählen nicht)
   "blueprintCount": 179,                     // Gesamtzahl nach Entdopplung
   "players": [
-    { "handle": "greluc", "blueprintCount": 179 }
+    { "handle": "DeinHandle", "blueprintCount": 179 }
   ],
   "blueprints": [
     {
       "productName": "Yubarev \"Mirage\" Pistol", // exakter Item-Name (inkl. Anführungszeichen)
       "category": "Weapon",                       // abgeleitete Kategorie (s. u.)
       "receivedAt": "2026-03-26T16:49:31.050Z",   // Zeitpunkt des Erhalts (UTC)
-      "player": "greluc",                         // Empfänger (oder null)
+      "player": "DeinHandle",                     // Empfänger (oder null)
       "notificationId": 19,                       // In-Game-Notification-Index (oder null)
       "queueSize": 2,                             // gemeldete Queue-Größe (oder null)
       "gameBuild": "11518367",                    // SC-Build-Nr. aus Dateiname bzw. Log-Kopf (oder null)
@@ -83,7 +83,7 @@ Unterstützt wird der **englische** Spiel-Client.
 {
   "schemaVersion": 1,
   "tool": "basetool-sc-extractor",
-  "toolVersion": "1.2.0",
+  "toolVersion": "2.9.1",
   "model": "qwen3-vl:8b-instruct",          // welches KI-Modell die Werte gelesen hat
   "generatedAt": "2026-06-06T18:12:00Z",    // UTC
   "clientLanguage": "en",

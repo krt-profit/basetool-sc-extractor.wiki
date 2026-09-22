@@ -11,8 +11,8 @@ ausgeliefert und installiert sich wie jedes normale Windows-Programm.
 - **Kein separates Java/JRE nötig** — die passende Laufzeit ist im Installer
   enthalten. Du musst nichts zusätzlich installieren, um die App zu starten.
 - **Keine Administratorrechte nötig** — die Installation erfolgt pro Benutzer.
-- Etwa **300 MB freier Speicher**: die MSI ist ~110 MB, das installierte Programm
-  belegt inkl. mitgelieferter Java-Laufzeit und der eingebauten OCR-Modelle ~185 MB.
+- Etwa **350 MB freier Speicher**: die MSI ist ~125 MB, das installierte Programm
+  belegt inkl. mitgelieferter Java-Laufzeit und der eingebauten OCR-Modelle ~200 MB.
   Die MSI selbst kannst du nach der Installation löschen.
 
 > Der **Blueprints**-Workflow funktioniert sofort nach der Installation. Der
@@ -24,9 +24,11 @@ ausgeliefert und installiert sich wie jedes normale Windows-Programm.
 
 ## Schritt für Schritt installieren
 
-1. Die Datei **`Basetool SC Extractor-<version>.msi`** (z. B.
-   `Basetool SC Extractor-1.2.0.msi`) **doppelklicken**. Du bekommst sie von der
-   [Releases-Seite auf GitHub](https://github.com/krt-profit/basetool-sc-extractor/releases).
+1. Die Datei **`Basetool.SC.Extractor-<version>.msi`** (z. B.
+   `Basetool.SC.Extractor-2.9.1.msi`) **doppelklicken**. Du bekommst sie von der
+   [Releases-Seite auf GitHub](https://github.com/krt-profit/basetool-sc-extractor/releases)
+   — nimm immer die oberste, als **Latest** markierte Version. (GitHub ersetzt beim
+   Hochladen die Leerzeichen im Dateinamen durch Punkte; das ist dieselbe Datei.)
 2. Dem **Installations-Assistenten** folgen. Du kannst dabei einen
    **Installationsordner wählen**. Es wird **kein** Administrator-Passwort
    abgefragt — die Installation läuft komplett unter deinem Benutzerkonto.

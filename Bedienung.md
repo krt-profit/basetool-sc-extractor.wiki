@@ -73,8 +73,11 @@ Oben in der Titelleiste sitzt der Schalter **„DE | EN"**. Die aktive Sprache i
 orange. Ein Klick schaltet **sofort die gesamte Oberfläche** um.
 
 - **Deutsch ist Standard** bei jedem Start.
-- Die Wahl wird **nicht gespeichert** — die App legt absichtlich keine
-  Einstellungen auf der Festplatte ab und startet immer wieder auf Deutsch.
+- Die Wahl wird **nicht gespeichert** — die App startet immer wieder auf Deutsch.
+  Eine Einstellungsseite gibt es nicht. Gemerkt werden überhaupt nur zwei Dinge:
+  der Ordner deines letzten erfolgreichen Blueprint-Laufs und — sobald du einmal
+  gesendet hast — deine Einwilligung und die gespeicherte Anmeldung (siehe
+  **[Datenschutz](Datenschutz)**).
 
 > **Hinweis:** Zwei Dinge bleiben unabhängig von DE/EN **englisch**: der rechtlich
 > vorgeschriebene Marken-Hinweis ganz unten im Fenster, und die technischen
@@ -129,11 +132,14 @@ Refinery-Schritt *Bilder*.
 
 ---
 
-## Unten im Fenster: der Pflicht-Hinweis
+## Unten im Fenster: Pflicht-Hinweis und Links
 
 Ganz unten zeigt die App auf **jeder** Seite das offizielle **„Made by the
 Community"**-Logo und den vorgeschriebenen Marken-Hinweis von Star Citizen. Dieser
 Bereich ist immer sichtbar und (gemäß Fankit-Vorgaben) auf Englisch.
+
+Rechts daneben stehen zwei Links, die im Browser öffnen: **„Handbuch"** führt zu
+diesem Wiki, das **GitHub-Symbol** zum Projekt (Releases, Fehlermeldungen).
 
 ---
 

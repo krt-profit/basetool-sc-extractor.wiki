@@ -4,6 +4,13 @@ Die App hält sich selbst aktuell: Bei jedem Start prüft sie **still im
 Hintergrund**, ob auf GitHub eine neuere Version veröffentlicht wurde, und bietet
 sie dir auf der **Start-Seite** an.
 
+> **Zum Senden brauchst du mindestens Version 2.9.1.** Am 14.09.2026 ist die
+> Anmeldung des Basetools auf eine neue Adresse umgezogen (`profit-base.online/auth`
+> statt eines eigenen Hostnamens). Ältere Versionen suchen die alte Adresse, die es
+> nicht mehr gibt, und **„An Basetool senden" schlägt dort immer fehl**. Auslesen
+> und „Als JSON exportieren" funktionieren weiterhin — aber aktualisiere trotzdem:
+> das Update-Banner auf der Start-Seite bietet dir die neue Version an.
+
 ---
 
 ## Wie die Update-Prüfung funktioniert
@@ -31,8 +38,8 @@ Ein Update wird dir **nur** angeboten, wenn die gefundene Version
 Gibt es eine neuere Version, erscheint oben auf der Start-Seite ein Banner mit dem
 Titel **„Update verfügbar"**. Es zeigt:
 
-- die neue Versionsnummer und deine aktuelle (z. B. *„Version 1.2.0 ist auf GitHub
-  veröffentlicht — installiert ist v1.1.0."*),
+- die neue Versionsnummer und deine aktuelle (z. B. *„Version 2.9.1 ist auf GitHub
+  veröffentlicht — installiert ist v2.9.0."*),
 - die ungefähre Download-Größe (**„≈ … MB"**),
 - die Schaltflächen **„Herunterladen & installieren"** und **„Später"**.
 
@@ -66,8 +73,8 @@ Ein Klick startet die folgende Abfolge — du musst nichts weiter tun:
 ### „Später"
 
 Blendet das Angebot **für die laufende Sitzung** aus. Es gibt **bewusst kein**
-dauerhaftes „diese Version überspringen" — die App speichert keine Einstellungen
-auf der Festplatte. Beim nächsten Start kann das Banner also erneut erscheinen.
+dauerhaftes „diese Version überspringen" — die App merkt sich diese Wahl nicht.
+Beim nächsten Start erscheint das Banner also erneut.
 
 ---
 

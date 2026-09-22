@@ -25,7 +25,14 @@ Release-Notes, die Anleitung dazu unter
 **Meine Sprache/Fenstergröße wird nicht gemerkt.**
 So gewollt — die App startet immer auf Deutsch und in Standardgröße (siehe
 **[Bedienung](Bedienung)**). Gemerkt wird nur der zuletzt genutzte Channel-Ordner,
-damit du ihn nicht jedes Mal neu suchst.
+damit du ihn nicht jedes Mal neu suchst — und, sobald du gesendet hast, deine
+Einwilligung und die Anmeldung.
+
+**Welche Version habe ich, und ist sie aktuell genug?**
+Die installierte Version nennt das Update-Banner auf der Start-Seite („installiert ist
+v…"); ohne Banner bist du auf dem neuesten Stand. Zum **Senden** brauchst du
+mindestens **2.9.1** — ältere Versionen erreichen den Anmeldedienst nicht mehr (siehe
+**[Updates](Updates)**).
 
 **Es erscheint kein Update-Banner.**
 Du bist entweder aktuell, oder es gibt keine fertige neuere Version, oder keine
@@ -93,6 +100,7 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 | **Eingefügte Bilder sind nach Neustart weg.** | Ohne gewählten Ordner liegen sie in einem temporären Ordner, der beim Beenden gelöscht wird — vorher einen Ordner wählen. |
 | **Der falsche Auftrag wurde gelesen.** | Bei mehreren Panels nebeneinander wird das **linkeste** (neueste) gelesen — gewünschten Auftrag nach links bringen oder vorab zuschneiden. |
 | **Englische Zeilen in der „Konsole".** | Die Protokollzeilen (`· Locate …`, `✓ Read …`) sind absichtlich englisch — kein Fehler. |
+| **YIELD- und REFINE-Spalte fehlen, Werte stammen aus der Seitenleiste.** | Aufnahme vom neuen Terminal-Look (`REFINERY SYSTEM C47.02`) mit einer Version vor 2.9.0 — aktualisieren und neu extrahieren. |
 
 ---
 
@@ -113,6 +121,7 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 
 | Meldung (nach „Versand fehlgeschlagen:") | Lösung |
 |---|---|
+| **„token refresh failed: … unrecognized_name"** oder **„device-authorization request failed: … unrecognized_name"** | Deine Version ist älter als 2.9.1 und sucht den Anmeldedienst unter der abgeschalteten alten Adresse. Aktualisieren (**[Updates](Updates)**), dann erneut senden. |
 | **„the approval window expired — please try again"** | Erneut senden und im Browser **zügig** bestätigen. |
 | **„the request was denied"** | Im Browser **bestätigen** (mit dem richtigen Konto). |
 | **„could not reach the basetool: …"** | Verbindung/Firewall prüfen; sonst „Stattdessen als JSON speichern" und manuell hochladen. |
@@ -123,6 +132,7 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 | **Browser öffnet nicht.** | **„Browser erneut öffnen"** klicken; sonst abbrechen und JSON speichern + manuell importieren. |
 | **Ich will die gemerkte Anmeldung löschen.** | Start → **„Vom Basetool trennen"**. |
 | **Ich will die Einwilligungs-Abfrage zurück.** | `%APPDATA%\Basetool SC Extractor\config.json` löschen. |
+| **„An Basetool senden" ist im Refinery-Export ausgegraut** („Senden nicht möglich: …") | Dem Auftrag fehlt eine Menge, eine Warenzeile oder der Quell-Screenshot — siehe **[Workflow: Refinery](Workflow-Refinery#wenn-an-basetool-senden-gesperrt-ist)**. |
 
 Volle Anleitung: **[An Basetool senden](An-Basetool-senden)**.
 

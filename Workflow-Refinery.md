@@ -180,14 +180,32 @@ JSON gespeichert**:
 - **„Neue Extraktion"** — startet frisch beim Schritt *Bilder* (die Vorprüfung
   bleibt erhalten), z. B. für den nächsten Auftrag.
 
+### Wenn „An Basetool senden" gesperrt ist
+
+Das Basetool nimmt nur vollständige Aufträge an. Statt eine unverständliche
+Ablehnung zu kassieren, sperrt die App den Knopf vorher und sagt, was fehlt:
+
+| Hinweis | Was tun |
+|---|---|
+| **„Senden nicht möglich: Bei … Zeile(n) konnte die Menge nicht gelesen werden …"** | Im Schritt *Review* die betroffenen Zeilen über **✎** korrigieren — oder die Screenshots größer und in höherer Auflösung neu aufnehmen. |
+| **„Senden nicht möglich: Der Auftrag enthält keine einzige Warenzeile …"** | Einen Screenshot verwenden, der die Warenliste vollständig zeigt, und die Extraktion wiederholen. |
+| **„Senden nicht möglich: Zum Auftrag ist kein Quell-Screenshot hinterlegt …"** | Die Extraktion mit den Screenshots erneut starten. |
+
+„Als JSON exportieren" bleibt in allen drei Fällen möglich.
+
 ### Manuell ins Basetool importieren
 
-Falls du die JSON gespeichert hast, zeigt der Schritt die Anleitung:
+Falls du die JSON gespeichert hast, zeigt der Schritt eine Kurzanleitung
+(„Refinery → Aufträge → Auftrag importieren"). Im Basetool heißen die Stellen so:
 
-1. Basetool öffnen → **Refinery → Aufträge**.
-2. **„Auftrag importieren"** wählen.
+1. **Raffinerieverwaltung** öffnen und **„Neuer Auftrag"** wählen.
+2. Oben im Formular **„Aus Screenshot-Extract importieren (JSON)"** klicken.
 3. Die exportierte JSON-Datei auswählen.
 4. Das vorausgefüllte Formular prüfen, ergänzen und speichern.
+
+Was das Basetool beim Import prüft und meldet, steht unter
+[Raffinerie](https://github.com/krt-profit/basetool/wiki/Raffinerie) im
+Basetool-Handbuch.
 
 ---
 
@@ -214,6 +232,11 @@ Die **PROCESSING**-Ansicht (laufende Aufträge) wird nicht ausgewertet.
 
 Stehen mehrere Auftrags-Panels nebeneinander im Bild, liest die App das
 **linkeste** Panel aus — das ist der **neueste** Auftrag.
+
+Die App erkennt **beide** Terminal-Looks: den älteren orange-bernsteinfarbenen und
+den neuen, der sich oben als `REFINERY SYSTEM C47.02` ausweist (seit Juli 2026 im
+Spiel, gelesen ab Version 2.9.0). Bei älteren Versionen wurden auf dem neuen Terminal
+die Spalten YIELD und REFINE abgeschnitten — dann bitte aktualisieren.
 
 ---
 

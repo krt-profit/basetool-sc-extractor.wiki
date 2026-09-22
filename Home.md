@@ -88,4 +88,6 @@ Screenshots oder Log-Dateien**.
   ist im Installer enthalten.
 - **Für Refinery zusätzlich:** [Ollama](https://ollama.com) + ein lokales
   KI-Vision-Modell (die App hilft beim Herunterladen).
+- **Zum Senden ans Basetool:** mindestens **Version 2.9.1** — ältere Versionen
+  erreichen den Anmeldedienst seit dem 14.09.2026 nicht mehr (siehe **[Updates](Updates)**).
 - **Lizenz:** GPL-3.0-or-later (freie Software).

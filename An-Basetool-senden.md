@@ -8,6 +8,14 @@ Statt eine JSON-Datei zu speichern und von Hand hochzuladen, kannst du das Ergeb
 > dann verlässt nur die fertige **JSON** deinen Rechner — **deine Screenshots
 > verlassen ihn nie.**
 
+> **Mindestens Version 2.9.1.** Seit dem 14.09.2026 läuft die Anmeldung über
+> `profit-base.online/auth`; die alte Adresse gibt es nicht mehr. Ältere Versionen
+> können deshalb **nicht mehr senden** — der Versand scheitert dann z. B. mit
+> *„token refresh failed: … unrecognized_name"* oder *„device-authorization request
+> failed: …"*. Abhilfe: aktualisieren (siehe **[Updates](Updates)**). Nimmt der
+> Server deine gemerkte Anmeldung danach nicht mehr an, verwirft die App sie von selbst
+> und fragt die Freigabe einmal neu im Browser ab.
+
 ---
 
 ## Wo der Knopf ist
@@ -105,12 +113,12 @@ gelöscht**. Danach verlangt das nächste Senden wieder die Browser-Freigabe.
 
 ## Was wird gespeichert und wo?
 
-Sobald du „An Basetool senden" nutzt, legt die App zwei Dinge **außerhalb** des
-Programmordners ab:
+Sobald du „An Basetool senden" nutzt, merkt sich die App zwei Dinge **außerhalb**
+des Programmordners:
 
 | Datei | Ort | Inhalt |
 |---|---|---|
-| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. |
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. (Die Datei kann schon vorher existieren: ein erfolgreicher Blueprint-Lauf legt sie an, um sich den Ordner zu merken.) |
 | Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer) — **zusammen mit einem privaten Schlüssel**, an den sie gebunden ist. |
 
 > **Warum der Schlüssel dabei liegt:** Die gemerkte Anmeldung ist an einen privaten
@@ -138,7 +146,8 @@ Die häufigsten Fälle:
 | **„the request was denied"** | Die Anfrage wurde im Browser abgelehnt. | Erneut senden und **bestätigen** (mit dem richtigen Konto). |
 | **„could not reach the basetool: …"** | Keine Verbindung zum Server (Netz, DNS, Firewall). | Internetverbindung/Firewall prüfen, erneut versuchen — oder JSON speichern und manuell hochladen. |
 | **„the basetool rejected the upload (HTTP …)"** bzw. eine Server-Meldung | Der Server hat die Daten abgelehnt (z. B. Prüf-/Kontingentgrund). | Die Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
-| **„device-authorization request failed: …"** | Der Anmeldeserver war nicht erreichbar. | Verbindung prüfen, später erneut versuchen. |
+| **„device-authorization request failed: …"** | Der Anmeldeserver war nicht erreichbar. | Verbindung prüfen, später erneut versuchen. Steht dahinter `unrecognized_name`, ist deine Version zu alt — siehe oben: mindestens 2.9.1. |
+| **„token refresh failed: … unrecognized_name"** | Eine Version vor 2.9.1 sucht den Anmeldedienst unter der alten, abgeschalteten Adresse. | Auf die aktuelle Version aktualisieren (**[Updates](Updates)**). |
 | **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Die Anmeldung wird nur in einem **Zeitfenster von wenigen Sekunden** akzeptiert (die App signiert jede Anfrage mit einem Zeitstempel). Geht deine Uhr zu weit falsch, schlägt schon die Anmeldung fehl. | Unter **Einstellungen → Zeit und Sprache → Datum und Uhrzeit** die Uhr synchronisieren („Jetzt synchronisieren"), dann erneut senden. |
 | **„Versand abgelehnt: Das Basetool nimmt Daten nur von freigegebenen Programmen an …"** | Diese Programmversion steht nicht auf der serverseitigen Freigabeliste (z. B. ein selbst gebauter Fork mit geänderter Kennung). Ein erneuter Versuch ändert daran nichts. | Eine **offizielle Version** von der [Releases-Seite](https://github.com/krt-profit/basetool-sc-extractor/releases) verwenden; bleibt es dabei, @greluc melden. |
 | **„Der Server verlangt ein zusätzliches Sicherheitsverfahren (DPoP-Nonce) …"** | Der Server fordert einen Handshake, den diese Version nicht beherrscht. Kein Bedienfehler und durch Wiederholen nicht behebbar. | @greluc melden — das braucht eine neue Version des Extractors. Bis dahin: **„Als JSON exportieren"** und manuell importieren. |
@@ -147,8 +156,14 @@ Die häufigsten Fälle:
 > kann die automatische Anmeldung hängen. Workaround: abbrechen und stattdessen **„Als
 > JSON exportieren"** nutzen und die Datei manuell im Basetool importieren.
 
-Manueller Import (Refinery): *Basetool → Refinery → Aufträge → „Auftrag importieren"
-→ JSON wählen → Formular prüfen und speichern.*
+Manueller Import im Basetool:
+
+- **Refinery:** *Raffinerieverwaltung → „Neuer Auftrag" → „Aus Screenshot-Extract
+  importieren (JSON)" → Datei wählen → Formular prüfen und speichern.*
+- **Blueprints:** *Meine Blueprints → „JSON importieren" → Vorschau prüfen → übernehmen.*
+
+Ist der Knopf im Refinery-Export ausgegraut, fehlt dem Auftrag etwas, das das Basetool
+verlangt — siehe **[Workflow: Refinery → Wenn „An Basetool senden" gesperrt ist](Workflow-Refinery#wenn-an-basetool-senden-gesperrt-ist)**.
 
 ---
 

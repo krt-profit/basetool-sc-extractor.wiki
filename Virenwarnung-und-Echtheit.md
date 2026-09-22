@@ -36,9 +36,10 @@ und keiner braucht mehr als eine Zeile.
 ### 1. Der VirusTotal-Bericht (ohne Aufwand)
 
 Jede Veröffentlichung wird **automatisch direkt nach dem Build auf
-[VirusTotal](https://www.virustotal.com) hochgeladen** und dort von rund 70
-Virenscannern geprüft. Der Abschnitt **„Security check"** in den Release-Notes
-verlinkt den Bericht und nennt das Ergebnis (z. B. *„0 of 68 engines flag it"*).
+[VirusTotal](https://www.virustotal.com) hochgeladen** und dort von einigen Dutzend
+Virenscannern geprüft (manche überspringen Installer dieser Größe, deshalb schwankt die
+Zahl). Der Abschnitt **„Security check"** in den Release-Notes verlinkt den Bericht und
+nennt das Ergebnis (z. B. *„0 of 47 engines flag it"*).
 
 > Die Release-Notes sind **englisch** — auf GitHub ist bei diesem Projekt alles
 > englisch, nur die App und dieses Handbuch sind deutsch.
@@ -58,8 +59,11 @@ Die Release-Notes nennen die **SHA-256-Prüfsumme** der MSI. Vergleiche sie mit 
 heruntergeladenen Datei:
 
 ```powershell
-Get-FileHash "$HOME\Downloads\Basetool SC Extractor-2.8.2.msi"
+Get-FileHash "$HOME\Downloads\Basetool.SC.Extractor-2.9.1.msi"
 ```
+
+(Versionsnummer an deine Datei anpassen. Beim Download von GitHub heißt die Datei
+`Basetool.SC.Extractor-<version>.msi` — mit Punkten statt Leerzeichen.)
 
 Stimmt der Wert überein, ist deine Datei **bitgenau** die aus dem Build — nichts wurde
 unterwegs verändert. Stimmt er **nicht**, lade sie erneut von der offiziellen
@@ -77,7 +81,7 @@ für eine anderswo gebaute MSI lässt sich so etwas nicht herstellen.
 Prüfen kannst du das mit der [GitHub CLI](https://cli.github.com/):
 
 ```powershell
-gh attestation verify "$HOME\Downloads\Basetool SC Extractor-2.8.2.msi" --repo krt-profit/basetool-sc-extractor
+gh attestation verify "$HOME\Downloads\Basetool.SC.Extractor-2.9.1.msi" --repo krt-profit/basetool-sc-extractor
 ```
 
 Alle Nachweise liegen außerdem öffentlich unter
