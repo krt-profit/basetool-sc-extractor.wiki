@@ -96,10 +96,11 @@ Daten aber bewusst stehen — siehe **[Deinstallation](Deinstallation)**.
   14.09.2026; vorher eigener Hostname, deshalb brauchen Versionen vor 2.9.1 ein
   Update). Die App speichert **kein** Passwort, nur den geschützten
   Auffrischungs-Token.
-- **Bindung an deinen Rechner:** Der Token ist an einen privaten Schlüssel gebunden,
-  den die App lokal erzeugt und im selben geschützten Eintrag ablegt (Verfahren
-  **DPoP**, RFC 9449). Jede Anfrage wird damit signiert — **eine Kopie des Tokens
-  allein nützt niemandem etwas**. Der Schlüssel verlässt deinen Rechner nie.
+- **Bindung an deinen Rechner:** Der Token ist an einen privaten Schlüssel gebunden
+  (Verfahren **DPoP**, RFC 9449), den Windows in seinem Schlüsselspeicher (mit TPM: im
+  Sicherheitschip) verwahrt und **nicht herausgibt**. Jede Anfrage wird damit signiert.
+  Der geschützte Eintrag enthält nur den Token und den Namen des Schlüssels — eine
+  Kopie davon nützt niemandem etwas.
 - **Systemuhr:** Weil diese Signatur einen Zeitstempel enthält, akzeptiert der Server
   sie nur in einem Fenster von wenigen Sekunden. Geht deine Uhr deutlich falsch,
   scheitert die Anmeldung mit einem entsprechenden Hinweis (siehe

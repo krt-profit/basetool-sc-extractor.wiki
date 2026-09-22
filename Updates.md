@@ -29,7 +29,9 @@ Ein Update wird dir **nur** angeboten, wenn die gefundene Version
 
 - **neuer** ist als deine installierte,
 - eine **fertige** Veröffentlichung ist (keine Vorab-/Test-Version wie `…-rc1`),
-- und eine gültige `.msi`-Datei über eine sichere `https`-Adresse mitbringt.
+- und eine `.msi` direkt aus den GitHub-Releases **dieses** Projekts mitbringt, für die
+  GitHub eine **SHA-256-Prüfsumme** veröffentlicht. Fehlt die Prüfsumme, bietet die App
+  **kein** Update an.
 
 ---
 
@@ -47,19 +49,21 @@ Titel **„Update verfügbar"**. Es zeigt:
 
 Ein Klick startet die folgende Abfolge — du musst nichts weiter tun:
 
-1. **Herunterladen.** Die MSI wird in einen **temporären Ordner** geladen
-   (`%TEMP%\basetool-sc-extractor-update\`), **nie** in den Programmordner. Während
+1. **Herunterladen.** Die MSI wird in einen **neu angelegten temporären Ordner** geladen
+   (`%TEMP%\basetool-sc-extractor-update-…`), **nie** in den Programmordner. Während
    des Downloads zeigt das Banner **„Update wird heruntergeladen…"** mit
    Fortschritt.
-2. **Prüfen.** Die heruntergeladene Datei wird über **Dateigröße** und — sofern
-   GitHub eine Prüfsumme liefert — über die **SHA-256-Checksumme** verifiziert.
+2. **Prüfen.** Die heruntergeladene Datei wird über **Dateigröße** und
+   **SHA-256-Checksumme** verifiziert.
    Ist die Datei unvollständig oder beschädigt, wird sie verworfen und das Banner
    wechselt in den Fehlerzustand. Dieselbe Prüfsumme steht in den Release-Notes, du
    kannst sie also auch selbst nachrechnen — siehe
    **[Virenwarnung & Echtheit prüfen](Virenwarnung-und-Echtheit)**.
 3. **Installieren & Beenden.** Das Banner zeigt **„Installer gestartet — die App
    wird jetzt beendet…"**. Die App **schließt sich**, damit der Installer den
-   Programmordner ersetzen kann.
+   Programmordner ersetzen kann. Unmittelbar bevor der Windows Installer die Datei
+   öffnet — und noch einmal vor „Als Administrator erneut versuchen" — prüft die App
+   die Checksumme erneut; passt sie nicht, wird nichts installiert.
 4. **Neu starten & Aufräumen.** Nach der Installation **startet die App automatisch
    wieder** — du musst sie nicht von Hand öffnen. Die Update-Datei wird dabei
    **automatisch wieder gelöscht**; auch wenn du das Setup mittendrin abbrichst,
@@ -123,7 +127,7 @@ Windows-Installer. Scheitert dieser Schritt, zeigt der Installer-Helfer einen Di
 | **Das Setup-Fenster erscheint, ich breche es ab.** | Kein Problem — die installierte Version bleibt erhalten, und die heruntergeladene Update-Datei wird trotzdem aufgeräumt. |
 | **Der Download wirkt „eingefroren".** | Bei langsamer Leitung oder unbekannter Dateigröße läuft die Fortschrittsanzeige als unbestimmter Balken — das ist kein Fehler. Notfalls abbrechen und erneut versuchen. |
 | **Endlose „…\Config.Msi\….rbf. Error: 5"-Meldung.** | Der Installer kann auf einem Nicht-Systemlaufwerk (`D:`/`E:`) die Dateirechte nicht setzen. Im Dialog **„Als Administrator erneut versuchen?"** auf **Ja** — oder die App auf `C:` neu installieren (siehe oben). |
-| **Eine alte `.msi` liegt noch im Temp-Ordner.** | Falls ein Update-Vorgang einmal hart abgebrochen wurde: Die App räumt den Ordner `%TEMP%\basetool-sc-extractor-update\` beim nächsten Start selbst auf. Du kannst ihn auch gefahrlos selbst löschen. |
+| **Eine alte `.msi` liegt noch im Temp-Ordner.** | Falls ein Update-Vorgang einmal hart abgebrochen wurde: Die App räumt die Ordner `%TEMP%\basetool-sc-extractor-update-…\` beim nächsten Start selbst auf. Du kannst ihn auch gefahrlos selbst löschen. |
 
 ---
 

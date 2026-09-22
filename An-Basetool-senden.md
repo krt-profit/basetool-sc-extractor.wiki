@@ -119,13 +119,18 @@ des Programmordners:
 | Datei | Ort | Inhalt |
 |---|---|---|
 | `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. (Die Datei kann schon vorher existieren: ein erfolgreicher Blueprint-Lauf legt sie an, um sich den Ordner zu merken.) |
-| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt, pro Benutzer) — **zusammen mit einem privaten Schlüssel**, an den sie gebunden ist. |
+| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt) und der **Name** des Schlüssels, an den sie gebunden ist. |
 
-> **Warum der Schlüssel dabei liegt:** Die gemerkte Anmeldung ist an einen privaten
-> Schlüssel gebunden, den die App auf deinem Rechner erzeugt (Verfahren **DPoP**, RFC
-> 9449). Jede Anfrage wird zusätzlich mit diesem Schlüssel signiert — **eine Kopie des
-> Tokens allein ist damit wertlos**. Genau deshalb liegen beide in **einem** geschützten
-> Eintrag: ohne den Schlüssel lässt sich das Token gar nicht einlösen.
+> **Warum eine Kopie nichts nützt:** Die gemerkte Anmeldung ist an einen privaten
+> Schlüssel gebunden (Verfahren **DPoP**, RFC 9449). Der Schlüssel liegt im
+> Schlüsselspeicher von Windows — auf Rechnern mit TPM im Sicherheitschip — und lässt
+> sich **nicht exportieren**, auch nicht von der App selbst. Sie kann damit nur signieren.
+> Eine Kopie des Eintrags ist deshalb auf keinem anderen Rechner verwendbar.
+
+> **Einmalige Neuanmeldung nach dem Update:** Versionen bis 2.9.1 haben den Schlüssel im
+> selben Eintrag gespeichert. Beim ersten Senden nach dem Update wird die alte Anmeldung
+> zurückgezogen und gelöscht, und du bestätigst die Anmeldung einmal im Browser — die App
+> sagt dir dabei, warum.
 
 Beides bleibt bei einer Deinstallation **erhalten** — wie du es entfernst, steht
 unter **[Deinstallation](Deinstallation)**.

@@ -65,7 +65,7 @@ diese beiden Dinge werden aber von der Deinstallation **nicht** angefasst:
 
 | Rest | So wirst du ihn los |
 |---|---|
-| **Auffrischungs-Token** | **Empfohlen:** In der noch laufenden App auf der **Start**-Seite **„Vom Basetool trennen"** klicken — das zieht die Anmeldung serverseitig zurück **und** löscht sie lokal. Alternativ: den Eintrag **„Basetool SC Extractor"** direkt im Windows-Anmeldeinformations-Manager löschen. |
+| **Auffrischungs-Token** | **Empfohlen:** In der noch laufenden App auf der **Start**-Seite **„Vom Basetool trennen"** klicken — das zieht die Anmeldung serverseitig zurück **und** löscht sie lokal; dabei löscht „Vom Basetool trennen" auch den zugehörigen Schlüssel aus dem Windows-Schlüsselspeicher. Alternativ: den Eintrag **„Basetool SC Extractor"** direkt im Windows-Anmeldeinformations-Manager löschen. |
 | **`config.json`** | Den Ordner `%APPDATA%\Basetool SC Extractor\` manuell löschen. (Harmlos, kann auch liegen bleiben — enthält aber den zuletzt genutzten Ordnerpfad, der deinen Windows-Benutzernamen tragen kann.) |
 
 Mehr dazu: **[An Basetool senden](An-Basetool-senden)** und
