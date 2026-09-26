@@ -21,9 +21,14 @@ an, z. B.:
 C:\Program Files\Roberts Space Industries\StarCitizen\LIVE
 ```
 
-- **Vorausgefüllt** ist der Ordner deines **letzten erfolgreichen Laufs**. Gab es noch
-  keinen, wird der **Standard-LIVE-Pfad** eingetragen, sofern er auf deinem Rechner
-  existiert. Sonst tippst du den Pfad ein oder wählst ihn über **„Durchsuchen…"**.
+- **Vorausgefüllt** ist der Ordner deines **letzten erfolgreichen Laufs**. Gibt es ihn
+  nicht mehr, weil der Launcher `LIVE` für ein Update in `HOTFIX` umbenannt hat (oder
+  umgekehrt), nimmt die App den umbenannten Ordner. Gab es noch keinen Lauf, sucht sie
+  deine Installation selbst: in dem Ordner, aus dem der RSI Launcher das Spiel zuletzt
+  gestartet hat (auch auf anderen Laufwerken), bei einem laufenden Spiel und in den
+  üblichen Installationspfaden aller Laufwerke. Aus dem Launcher-Log liest sie dafür
+  **nur** die eine Startzeile, sonst nichts. Findet sich nichts, tippst du den Pfad ein
+  oder wählst ihn über **„Durchsuchen…"**.
 - Ausgelesen werden die **`Game.log`** in diesem Ordner **und** alle Logs im
   Unterordner **`logbackups`** (die `Game Build(...).log`-Sicherungen vergangener
   Sitzungen).
@@ -34,7 +39,7 @@ Unter dem Feld zeigt ein **farbiger Punkt** sofort, ob der Ordner passt:
 |---|---|
 | grau – „Liest die Game.log in diesem Ordner …" | Feld noch leer (Hinweistext). |
 | 🔴 „Ordner existiert nicht." | Der Pfad ist kein vorhandener Ordner. |
-| 🟠 „Ordner gefunden, aber weder Game.log/logbackups noch \*.log-Dateien darin." | Vermutlich der falsche Ordner (z. B. das Spiel-Stammverzeichnis statt `…\LIVE`). |
+| 🟠 „Ordner gefunden, aber weder Game.log/logbackups noch \*.log-Dateien darin." | Vermutlich der falsche Ordner (z. B. das Spiel-Stammverzeichnis statt `…\LIVE`). Findet die App den gemeinten Channel-Ordner, hängt sie *„Meintest du …\LIVE?"* an. |
 | 🟢 „Gültiger Channel-Ordner (… erkannt)." | Alles in Ordnung. |
 | 🟢 „Archivordner mit N losen Log-Datei(en) …" | Ein Ordner mit weggesicherten Logs — siehe unten. |
 
@@ -48,10 +53,12 @@ Unter dem Feld zeigt ein **farbiger Punkt** sofort, ob der Ordner passt:
 > `StarCitizen`-Stammverzeichnis zu zeigen löst also keinen Rundumschlag über alle
 > Channels aus.
 
-> **HOTFIX wird automatisch mitgenommen.** Wählst du den `LIVE`-Ordner und es gibt
+> **LIVE und HOTFIX gehören zusammen.** Wählst du den `LIVE`-Ordner und es gibt
 > daneben einen `HOTFIX`-Ordner mit Logs, erscheint zusätzlich der Hinweis
-> *„HOTFIX-Ordner daneben gefunden — dessen Logs werden zusätzlich ausgelesen."* So
-> gehen auf HOTFIX erhaltene Blueprints nicht verloren.
+> *„HOTFIX-Ordner daneben gefunden — dessen Logs werden zusätzlich ausgelesen."* —
+> und umgekehrt: Wählst du `HOTFIX`, wird der `LIVE`-Ordner daneben mitgelesen
+> (*„LIVE-Ordner daneben gefunden …"*). So gehen weder auf HOTFIX noch auf LIVE
+> erhaltene Blueprints verloren. PTU und andere Test-Channels bleiben außen vor.
 
 ### Ziel: die Ausgabe-JSON (optional)
 
@@ -169,7 +176,12 @@ sonstigen Spieldaten.
   englischen Spiel liegt sie in einem Archiv, und ein Archivordner hat gar keine —,
   greifen die eingebauten Texte für Englisch, Deutsch und Schweizerdeutsch.
 - **Namen mit Sonderzeichen** (Anführungszeichen, Klammern, Schrägstriche,
-  Bindestriche) werden korrekt erfasst.
+  Bindestriche) werden korrekt erfasst — genau so, wie dein Spiel sie schreibt. Nutzt
+  du ein Sprachpaket wie StarStrings, steht dort z. B. `Sth/2/C Cirrus` statt
+  `Cirrus`; das Basetool erkennt diese Kürzel beim Import.
+- **Fehlt einem Item die Übersetzung**, schreibt das Spiel statt des Namens einen
+  internen Schlüssel wie `@Item_Name_…`. Die App schlägt ihn in den Sprachdateien
+  deiner Installation nach und exportiert den gefundenen Namen.
 - Der **Spielername** stammt aus den Login-Zeilen derselben Datei. Wird keiner
   gefunden, steht in der Übersicht *„(keiner erkannt)"*.
 - Die **Kategorie** (Weapon, Armor, Ammo, MiningTool, Other) ist **nicht** im Log
@@ -187,7 +199,7 @@ Den genauen Aufbau der Datei findest du unter **[Das JSON-Datenformat](Datenform
 | **„Bitte einen Channel-Ordner auswählen."** | Das Ordnerfeld war leer beim Klick. | Channel-Ordner eintippen oder über „Durchsuchen…" wählen. |
 | **„Ordner nicht gefunden: …"** | Der eingetippte Pfad existiert nicht. | Pfad korrigieren oder gültigen Ordner wählen. |
 | **„Keine Game.log, kein ‚logbackups'-Ordner und keine losen \*.log-Dateien gefunden."** (auch als Hinweis „Keine Logs gefunden") | Falscher Ordner gewählt. | Auf den Channel-Ordner zeigen (z. B. `…\StarCitizen\LIVE`), nicht auf das Spiel-Stammverzeichnis. Bei weggesicherten Logs direkt auf den Ordner zeigen, in dem die `*.log`-Dateien liegen. |
-| **0 Blueprints, obwohl du welche hast** | Meist sind die Logs der betreffenden Sitzungen längst weggeräumt. Seltener: die Sprachdatei deiner Installation ist älter als das Crafting und kennt den Meldungstext noch nicht. | Die Zusammenfassung nennt dir in diesem Fall die erkannte Spielsprache. Sprachpaket aktualisieren; ansonsten künftig regelmäßiger extrahieren. Bleibt es leer: melden, mit einer Beispielzeile aus der `Game.log`. |
+| **0 Blueprints, obwohl du welche hast** | Meist sind die Logs der betreffenden Sitzungen längst weggeräumt. Seltener: die Sprachdatei deiner Installation ist älter als das Crafting und kennt den Meldungstext noch nicht. | Die Zusammenfassung nennt dir in diesem Fall die erkannte Spielsprache — und sagt ausdrücklich dazu, wenn deren Sprachdatei gar keinen Blueprint-Text enthält. Sprachpaket aktualisieren; ansonsten künftig regelmäßiger extrahieren. Bleibt es leer: melden, mit einer Beispielzeile aus der `Game.log`. |
 | **„… Log(s) übersprungen (nicht lesbar): …"** (orange, in der Zusammenfassung) | Einzelne Logs ließen sich nicht lesen (gesperrt, beschädigt). Das Ergebnis ist **trotzdem gültig**, nur unvollständig. | Star Citizen schließen (es kann Logs offen halten) und erneut ausführen, wenn du die fehlenden Logs brauchst. |
 | **„Keine Log-Datei lesbar — … Datei(en) übersprungen."** | Es wurden Logs gefunden, aber **keine** war lesbar (alle gesperrt/beschädigt). | Star Citizen schließen, Dateirechte prüfen, dann erneut versuchen. |
 | **„Fehler: …"** | Unerwarteter Fehler beim Lesen. | Die Meldung lesen; meist hilft das Schließen sperrender Programme und ein erneuter Lauf. |

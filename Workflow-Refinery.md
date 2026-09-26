@@ -66,6 +66,12 @@ hinzuzufügen:
   dem Windows **Snipping Tool**.
 - **Drag & Drop:** Bilddateien einfach ins Fenster ziehen.
 
+Dazu kommt der Haken **„Zwischenablage beobachten"**: Solange er gesetzt ist, übernimmt
+die App jedes **neue** Bild aus der Zwischenablage von selbst — du drückst im Spiel
+einfach die **Druck**-Taste, scrollst weiter, drückst wieder, und musst dazwischen
+nicht ins Tool wechseln. Was beim Anhaken schon in der Zwischenablage lag, wird nicht
+übernommen. Der Haken gilt nur bis zum Beenden der App.
+
 Unterstützte Formate: **PNG, JPG, JPEG**.
 
 > **Ohne gewählten Ordner** landen eingefügte/gezogene Bilder in einem

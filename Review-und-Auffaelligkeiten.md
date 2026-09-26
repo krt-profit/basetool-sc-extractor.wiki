@@ -128,6 +128,7 @@ entscheiden.
 | **„Qualität: Modelle/OCR widersprechen sich ohne Mehrheit — markierte Zeile prüfen"** | Bei der Qualität gibt es keine Mehrheit. Markierte Zeile prüfen. |
 | **„Menge einer Refine-OFF-Zeile: OCR liest sie anders als das Modell — markierte Zeile prüfen"** | Bei einer OFF-Zeile (die in keiner Summe steckt) widerspricht die OCR. Der Wert wurde **nicht** geändert. Markierte Zeile prüfen. |
 | **„TO-REFINE-Gesamtwert (Checksummen-Anker) von OCR/Zweitmodell bestritten — Kopfzeile prüfen"** | Der zentrale Summen-Anker selbst ist unsicher — die App verzichtet dann auf automatische Mengen-Korrekturen. Kopfzeile prüfen. |
+| **„Ziffern-Korrektur zurückgehalten: die Ziffernform im Bild zeigt den gelesenen Wert — markierte Zeile prüfen"** | Eine der automatischen Ziffern-Korrekturen oben hätte gegriffen, aber die Form der Ziffer im Bild (die Löcher einer 0, 6, 8 oder 9) zeigt klar den ursprünglich gelesenen Wert. Die App ändert dann **nichts** und überlässt dir die Entscheidung. Markierte Zeile mit dem Screenshot vergleichen. |
 
 ---
 

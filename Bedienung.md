@@ -121,7 +121,7 @@ Dialogs bricht ab.
 
 | Kürzel | Wo | Wirkung |
 |---|---|---|
-| **Strg+V** | Refinery → Schritt **Bilder** (kein Dialog offen) | Fügt ein Bild aus der Zwischenablage als Screenshot ein (z. B. aus dem Snipping Tool). |
+| **Strg+V** | Refinery → Schritt **Bilder** (kein Dialog offen) | Fügt ein Bild aus der Zwischenablage als Screenshot ein (z. B. aus dem Snipping Tool). Mit dem Haken **„Zwischenablage beobachten"** passiert das bei jedem neuen Bild von selbst. |
 | **Esc** | jedes Overlay (Hilfe, Datei-Auswahl, Senden, Trennen …) | Schließt/bricht ab. |
 | **Enter** | Datei-Auswahl; Bearbeitungsfelder im Review | Bestätigt / übernimmt. |
 | **Rücktaste** | Datei-Auswahl | Eine Ordnerebene höher. |

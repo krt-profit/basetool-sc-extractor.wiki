@@ -64,6 +64,10 @@ Im Schritt **Bilder** hast du drei Wege:
   Windows **Snipping Tool**).
 - **Drag & Drop** — Bilddateien ins Fenster ziehen.
 
+Am bequemsten: **„Zwischenablage beobachten"** anhaken und im Spiel nur die
+**Druck**-Taste drücken. Jede neue Aufnahme landet von selbst in der App, verlustfrei
+als PNG in voller Auflösung — ohne Fensterwechsel.
+
 > Ohne gewählten Ordner landen eingefügte/gezogene Bilder in einem **temporären
 > Ordner**, der beim Beenden gelöscht wird. Willst du sie behalten, wähle zuerst
 > einen Ordner.

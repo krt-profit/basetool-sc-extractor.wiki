@@ -18,9 +18,9 @@ exportiert (bzw. gesendet) wird.
   "toolVersion": "2.9.1",
   "generatedAt": "2026-05-30T21:39:45Z",   // wann der Export erzeugt wurde (UTC)
   "sourceFolder": "…\\StarCitizen\\LIVE",   // der gewählte Channel-Ordner
-  "additionalSourceFolders": [               // zusätzlich gescannte Ordner (z. B. HOTFIX);
-    "…\\StarCitizen\\HOTFIX"                  //   fehlt, wenn nur der Hauptordner gelesen wurde
-  ],
+  "additionalSourceFolders": [               // zusätzlich gescannte Ordner (HOTFIX neben LIVE
+    "…\\StarCitizen\\HOTFIX"                  //   bzw. LIVE neben HOTFIX); null, wenn nur der Hauptordner
+  ],                                          //   gelesen wurde
   "logFilesScanned": 424,                    // erfolgreich gelesene Logs (übersprungene zählen nicht)
   "blueprintCount": 179,                     // Gesamtzahl nach Entdopplung
   "players": [
@@ -35,7 +35,8 @@ exportiert (bzw. gesendet) wird.
       "notificationId": 19,                       // In-Game-Notification-Index (oder null)
       "queueSize": 2,                             // gemeldete Queue-Größe (oder null)
       "gameBuild": "11518367",                    // SC-Build-Nr. aus Dateiname bzw. Log-Kopf (oder null)
-      "sourceFile": "Game Build(11518367) 26 Mar 26 (17 24 58).log"
+      "sourceFile": "Game Build(11518367) 26 Mar 26 (17 24 58).log",
+      "localizationKey": null                     // nur gesetzt, wenn das Spiel statt des Namens einen Schlüssel schrieb
     }
     // … chronologisch sortiert …
   ]
@@ -50,7 +51,7 @@ exportiert (bzw. gesendet) wird.
 | `tool` / `toolVersion` | Name und Version der App. |
 | `generatedAt` | Erstellzeitpunkt des Exports (UTC). |
 | `sourceFolder` | Der gewählte Channel-Ordner. |
-| `additionalSourceFolders` | Zusätzlich ausgelesene Ordner (z. B. das benachbarte `HOTFIX`). Fehlt, wenn keine. |
+| `additionalSourceFolders` | Zusätzlich ausgelesene Ordner (das benachbarte `HOTFIX` neben `LIVE` bzw. `LIVE` neben `HOTFIX`). `null`, wenn keine. |
 | `logFilesScanned` | Zahl der erfolgreich gelesenen Logs. |
 | `blueprintCount` | Gesamtzahl der Blueprints nach Entdopplung. |
 | `players[]` | Erkannte Spieler mit Anzahl, nach Anzahl absteigend. |
@@ -59,6 +60,13 @@ exportiert (bzw. gesendet) wird.
 **`productName`** und **`receivedAt`** sind immer vorhanden; **`player`**,
 **`notificationId`**, **`queueSize`** und **`gameBuild`** können `null` sein, wenn
 das Log sie nicht hergibt.
+
+> **`productName` ist wortgetreu — mit einer Ausnahme.** Der Name steht so drin, wie
+> dein Spiel ihn schreibt, samt eventueller Kürzel eines Sprachpakets. Fehlte dem Spiel
+> aber die Übersetzung, schreibt es einen internen Schlüssel (`@Item_Name_…`). Dann
+> trägt `productName` den Namen aus den Sprachdateien deiner Installation, und
+> **`localizationKey`** hält den Schlüssel fest. Findet sich keiner, bleibt
+> `productName` der `@…`-Schlüssel. Bei allen normalen Namen ist `localizationKey` `null`.
 
 > **Woher `gameBuild` kommt.** Die gesicherten Logs tragen die Build-Nummer im
 > Dateinamen (`Game Build(11518367) ….log`). Die **laufende** `Game.log` trägt sie
@@ -77,7 +85,11 @@ nennt keine Kategorie:
 ## Refinery — `RefineryExtract.json` (`RefineryExtract`)
 
 Enthält genau **einen** Auftrag (das Basetool importiert einen Auftrag pro Datei).
-Unterstützt wird der **englische** Spiel-Client.
+Erprobt ist der **englische** Spiel-Client. Läuft deine Installation laut `user.cfg`
+auf Deutsch, nennt die App dem Modell zusätzlich die deutschen Beschriftungen des
+Sprachpakets; Material- und Methodennamen bleiben dort englisch, deshalb steht
+`clientLanguage` immer auf `"en"`. Mit deutschen Aufnahmen gemessen ist das noch
+nicht — schick uns gern eine.
 
 ```jsonc
 {
