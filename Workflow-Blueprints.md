@@ -74,7 +74,7 @@ gespeichert wird.
 
 Eine Infospalte fasst zusammen, was gelesen wird (Game.log, alle `logbackups\*.log`
 plus HOTFIX, **nur** Blueprint-Meldungen — sonst nichts) und zeigt nach einem Lauf
-den **letzten Lauf** dieser Sitzung (erkannte Spieler, Anzahl Blueprints,
+den **letzten Lauf** dieser Sitzung (gewähltes Spielkonto, Anzahl Blueprints,
 gescannte Logs).
 
 ### Starten
@@ -107,10 +107,23 @@ Datei X/Y: …"*.
 Nach dem Lauf zeigt die App eine Übersicht:
 
 - oben eine grüne Erfolgsmeldung mit Gesamtzahl und Anzahl gescannter Logs,
-- links die **Blueprints nach Kategorie** (als Balken) und die **Spieler** mit
-  ihrer jeweiligen Anzahl,
+- links die **Blueprints nach Kategorie** (als Balken) und darunter das
+  **Spielkonto**,
 - rechts die **zuletzt erhaltenen Blueprints** (neueste zuerst, mit Kategorie und
   Zeitpunkt).
+
+### Nur dein eigenes Spielkonto
+
+Jede Log-Datei nennt das Konto, mit dem gespielt wurde. Stammen die Logs von
+**mehreren** Konten — etwa weil auf deinem PC auch ein zweites Konto gespielt hat —,
+listet die Zusammenfassung alle auf, mit Anzahl Logs und Blueprints. Vorausgewählt ist
+das Konto mit den **meisten Logs** (orangefarbener Punkt); ein Klick wählt ein
+anderes. Ein oranger Hinweis sagt dann: *„Die Logs stammen von mehreren Spielkonten.
+Gespeichert und gesendet werden nur die Blueprints des gewählten Kontos."*
+
+Alles, was du danach siehst, speicherst, sendest oder synchronisierst, gehört nur zu
+diesem Konto. Logs ohne Anmeldezeile stehen als eigene Gruppe *„(ohne Anmeldezeile)"*
+ganz unten.
 
 > **Hinweis zur Reichweite.** Unter der Erfolgsmeldung steht: *„Gelesen wurde, was
 > noch auf der Platte liegt: Star Citizen räumt alte Logs weg."* Das ist keine
@@ -121,13 +134,16 @@ Nach dem Lauf zeigt die App eine Übersicht:
 
 ### Ergebnis sichern — du hast die Wahl
 
-Unten stehen zwei Aktionen:
+Unten stehen drei Aktionen:
 
 - **„Als JSON exportieren"** — speichert das Ergebnis als JSON-Datei (Speicherort
   vorausgefüllt mit deinem Ziel-Pfad). Danach erscheinen **„Im Ordner anzeigen"**
   und **„JSON öffnen"**.
-- **„An Basetool senden"** — schickt die Daten direkt an dein Basetool-Konto, ohne
-  vorher eine Datei zu speichern (siehe **[An Basetool senden](An-Basetool-senden)**).
+- **„Blueprints synchronisieren"** — trägt die Blueprints direkt in **„Meine
+  Blueprints"** ein, ohne Vorschau; fügt nur hinzu, entfernt nie etwas (siehe
+  **[An Basetool senden → Blueprints synchronisieren](An-Basetool-senden#blueprints-synchronisieren)**).
+- **„An Basetool senden"** — schickt die Daten als Vorschau an dein Basetool-Konto, wo
+  du sie prüfst und übernimmst (siehe **[An Basetool senden](An-Basetool-senden)**).
 
 Mit **„Erneut"** kehrst du zu Schritt 1 zurück (deine Eingaben bleiben erhalten).
 
@@ -182,8 +198,9 @@ sonstigen Spieldaten.
 - **Fehlt einem Item die Übersetzung**, schreibt das Spiel statt des Namens einen
   internen Schlüssel wie `@Item_Name_…`. Die App schlägt ihn in den Sprachdateien
   deiner Installation nach und exportiert den gefundenen Namen.
-- Der **Spielername** stammt aus den Login-Zeilen derselben Datei. Wird keiner
-  gefunden, steht in der Übersicht *„(keiner erkannt)"*.
+- Das **Spielkonto** stammt aus den Login-Zeilen derselben Datei. Es dient nur dazu,
+  dein eigenes Konto auszuwählen — in der Datei und beim Senden steht **kein** Handle.
+  Wird keines gefunden, steht in der Übersicht *„(ohne Anmeldezeile)"*.
 - Die **Kategorie** (Weapon, Armor, Ammo, MiningTool, Other) ist **nicht** im Log
   enthalten — sie wird aus dem Namen abgeleitet und ist daher eine bestmögliche
   Schätzung.

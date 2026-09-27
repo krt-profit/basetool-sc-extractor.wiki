@@ -9,36 +9,30 @@ exportiert (bzw. gesendet) wird.
 
 ---
 
-## Blueprints — `blueprints.json` (`BlueprintExport`)
+## Blueprints — `blueprints.json` (Format `basetool.blueprints` 1.0)
+
+Seit der ersten Version nach 2.9.1 ist die Blueprint-Datei das **Austauschformat** des
+Basetools — dieselbe Form, die auch **„An Basetool senden"** überträgt. Sie enthält nur
+die Blueprints des **gewählten Spielkontos**, jedes Produkt **einmal**.
 
 ```jsonc
 {
-  "schemaVersion": 1,
-  "tool": "Basetool SC Extractor",
-  "toolVersion": "2.9.1",
-  "generatedAt": "2026-05-30T21:39:45Z",   // wann der Export erzeugt wurde (UTC)
-  "sourceFolder": "…\\StarCitizen\\LIVE",   // der gewählte Channel-Ordner
-  "additionalSourceFolders": [               // zusätzlich gescannte Ordner (HOTFIX neben LIVE
-    "…\\StarCitizen\\HOTFIX"                  //   bzw. LIVE neben HOTFIX); null, wenn nur der Hauptordner
-  ],                                          //   gelesen wurde
-  "logFilesScanned": 424,                    // erfolgreich gelesene Logs (übersprungene zählen nicht)
-  "blueprintCount": 179,                     // Gesamtzahl nach Entdopplung
-  "players": [
-    { "handle": "DeinHandle", "blueprintCount": 179 }
-  ],
-  "blueprints": [
+  "format": "basetool.blueprints",
+  "formatVersion": "1.0",
+  "generator": { "name": "basetool-sc-extractor", "version": "…" },
+  "generatedAt": "2026-09-27T12:00:00Z",           // wann die Datei geschrieben wurde (UTC)
+  "items": [
     {
-      "productName": "Yubarev \"Mirage\" Pistol", // exakter Item-Name (inkl. Anführungszeichen)
-      "category": "Weapon",                       // abgeleitete Kategorie (s. u.)
-      "receivedAt": "2026-03-26T16:49:31.050Z",   // Zeitpunkt des Erhalts (UTC)
-      "player": "DeinHandle",                     // Empfänger (oder null)
-      "notificationId": 19,                       // In-Game-Notification-Index (oder null)
-      "queueSize": 2,                             // gemeldete Queue-Größe (oder null)
-      "gameBuild": "11518367",                    // SC-Build-Nr. aus Dateiname bzw. Log-Kopf (oder null)
-      "sourceFile": "Game Build(11518367) 26 Mar 26 (17 24 58).log",
-      "localizationKey": null                     // nur gesetzt, wenn das Spiel statt des Namens einen Schlüssel schrieb
+      "ref": { "name": "Yubarev \"Mirage\" Pistol" }, // exakter Item-Name (inkl. Anführungszeichen)
+      "acquiredAt": "2026-03-26T16:49:31.050Z",       // frühester Erhalt, den ein Log belegt (UTC)
+      "provenance": { "source": "log", "observedAt": "2026-03-26T16:49:31.050Z" }
+    },
+    {
+      "ref": { "locKey": "Nozzle_FuelGiver_Name", "name": "Tankdüse Secure" },
+      "acquiredAt": "2026-03-26T16:50:31.050Z",
+      "provenance": { "source": "log", "observedAt": "2026-03-26T16:50:31.050Z" }
     }
-    // … chronologisch sortiert …
+    // … ein Eintrag pro Produkt, chronologisch …
   ]
 }
 ```
@@ -47,38 +41,28 @@ exportiert (bzw. gesendet) wird.
 
 | Feld | Bedeutung |
 |---|---|
-| `schemaVersion` | Version des Datenformats (aktuell `1`). |
-| `tool` / `toolVersion` | Name und Version der App. |
-| `generatedAt` | Erstellzeitpunkt des Exports (UTC). |
-| `sourceFolder` | Der gewählte Channel-Ordner. |
-| `additionalSourceFolders` | Zusätzlich ausgelesene Ordner (das benachbarte `HOTFIX` neben `LIVE` bzw. `LIVE` neben `HOTFIX`). `null`, wenn keine. |
-| `logFilesScanned` | Zahl der erfolgreich gelesenen Logs. |
-| `blueprintCount` | Gesamtzahl der Blueprints nach Entdopplung. |
-| `players[]` | Erkannte Spieler mit Anzahl, nach Anzahl absteigend. |
-| `blueprints[]` | Alle Blueprint-Ereignisse, chronologisch. |
+| `format` / `formatVersion` | Immer `basetool.blueprints` und `1.0`. |
+| `generator` | Die App und ihre Version. |
+| `generatedAt` | Erstellzeitpunkt der Datei (UTC). |
+| `items[]` | Ein Eintrag pro Blueprint-Produkt, chronologisch (höchstens 2000). |
+| `ref.name` | Der Name, wortgetreu, wie dein Spiel ihn schreibt — samt eventueller Kürzel eines Sprachpakets. |
+| `ref.locKey` | Nur gesetzt, wenn dem Spiel die Übersetzung fehlte und es einen internen Schlüssel (`@Item_Name_…`) schrieb: der Schlüssel ohne `@`. `name` trägt dann den Namen aus den Sprachdateien deiner Installation; findet sich keiner, fehlt `name`. |
+| `acquiredAt` | Der **früheste** Erhalt, den ein Log belegt. Kommt ein Blueprint mehrmals vor, zählt der erste. |
+| `provenance` | Immer `source: "log"`. |
 
-**`productName`** und **`receivedAt`** sind immer vorhanden; **`player`**,
-**`notificationId`**, **`queueSize`** und **`gameBuild`** können `null` sein, wenn
-das Log sie nicht hergibt.
+> **Was bewusst fehlt:** kein Spieler-Handle, kein Spielkonto, kein Channel-Ordner (ein
+> vollständiger Pfad kann deinen Windows-Benutzernamen enthalten) und keine
+> Log-Dateinamen. Auch Kategorie, Build-Nummer und Notification-Index bleiben in der
+> App — das Basetool braucht sie nicht.
 
-> **`productName` ist wortgetreu — mit einer Ausnahme.** Der Name steht so drin, wie
-> dein Spiel ihn schreibt, samt eventueller Kürzel eines Sprachpakets. Fehlte dem Spiel
-> aber die Übersetzung, schreibt es einen internen Schlüssel (`@Item_Name_…`). Dann
-> trägt `productName` den Namen aus den Sprachdateien deiner Installation, und
-> **`localizationKey`** hält den Schlüssel fest. Findet sich keiner, bleibt
-> `productName` der `@…`-Schlüssel. Bei allen normalen Namen ist `localizationKey` `null`.
+> **Ältere Dateien.** Versionen bis 2.9.1 schrieben ein anderes Format
+> (`{"schemaVersion": 1, …, "blueprints": [ … ]}` mit Handle und Ordnern). Der Import
+> unter *Meine Blueprints → „JSON importieren"* liest beide Formate.
 
-> **Woher `gameBuild` kommt.** Die gesicherten Logs tragen die Build-Nummer im
-> Dateinamen (`Game Build(11518367) ….log`). Die **laufende** `Game.log` trägt sie
-> dort nicht — für sie liest die App die Nummer aus der ersten Zeile des Logs, in der
-> Star Citizen vermerkt, unter welchem Namen die Datei später gesichert wird. Dadurch
-> haben auch die Blueprints aus deiner **letzten Sitzung** eine Build-Nummer. Steht
-> die Nummer an beiden Stellen, gewinnt der Dateiname.
-
-**Kategorien** (`category`) werden heuristisch aus dem Namen abgeleitet — das Log
-nennt keine Kategorie:
+In der App zeigt die Zusammenfassung zu jedem Blueprint zusätzlich eine **Kategorie**,
+heuristisch aus dem Namen abgeleitet — das Log nennt keine:
 `MiningTool` · `Ammo` (Magazine/Batterien) · `Armor` (Helm/Core/Arme/Beine/…) ·
-`Weapon` (Pistol/Rifle/Shotgun/…) · `Other`.
+`Weapon` (Pistol/Rifle/Shotgun/…) · `Other`. Sie steht nicht in der Datei.
 
 ---
 
@@ -165,6 +149,10 @@ nicht — schick uns gern eine.
 
 Mehr zur Bedeutung dieser Werte und der Konfidenz:
 **[Review & Auffälligkeiten verstehen](Review-und-Auffaelligkeiten)**.
+
+> **Beim Senden** überträgt die App denselben Auftrag, lässt aber die Felder weg, die sie
+> nicht ablesen konnte (statt sie als `null` zu schicken). Die gespeicherte Datei enthält
+> weiterhin jedes Feld.
 
 ---
 

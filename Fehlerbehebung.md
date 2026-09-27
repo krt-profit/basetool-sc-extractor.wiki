@@ -125,10 +125,15 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 | **„the approval window expired — please try again"** | Erneut senden und im Browser **zügig** bestätigen. |
 | **„the request was denied"** | Im Browser **bestätigen** (mit dem richtigen Konto). |
 | **„could not reach the basetool: …"** | Verbindung/Firewall prüfen; sonst „Stattdessen als JSON speichern" und manuell hochladen. |
-| **„the basetool rejected the upload (HTTP …)"** | Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
+| **„Diese Schnittstelle wurde abgeschaltet. Bitte aktualisiere den SC Extractor …"** | Deine Version spricht noch die alten, abgeschalteten Adressen an. Aktualisieren (**[Updates](Updates)**). |
+| **„Diese Version des SC Extractors ist zu alt …"** | Aktualisieren (**[Updates](Updates)**). |
+| **„… wurde im Basetool unter „Verbundene Anwendungen" getrennt …"** | Erneut senden — die App meldet sich neu an. |
+| **„… gerade nicht freigegeben, oder du hast sie bei der Anmeldung nicht bestätigt …"** | Später erneut versuchen oder @greluc fragen. |
+| **„Senden ist auf diesem Rechner nicht möglich: Windows stellt keinen Schlüsselspeicher bereit …"** | JSON exportieren und im Basetool importieren. |
+| eine andere Server-Meldung | Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
 | **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Uhr synchronisieren: **Einstellungen → Zeit und Sprache → Datum und Uhrzeit → „Jetzt synchronisieren"**, dann erneut senden. Die Anmeldung akzeptiert nur ein Zeitfenster von wenigen Sekunden. |
-| **„Versand abgelehnt: … nur von freigegebenen Programmen …"** | Eine **offizielle** Version von der Releases-Seite verwenden (ein Fork mit geänderter Kennung wird abgelehnt); bleibt es dabei, @greluc melden. |
-| **„… zusätzliches Sicherheitsverfahren (DPoP-Nonce) …"** | Kein Bedienfehler und nicht durch Wiederholen behebbar — @greluc melden. Bis dahin JSON exportieren und manuell importieren. |
+| **„Versand abgelehnt: … nur von freigegebenen Programmen …"** | Eine **offizielle** Version von der Releases-Seite verwenden (ein Fork wird abgelehnt); bleibt es dabei, @greluc melden. |
+| **„Anderes Spielkonto?"** beim Synchronisieren | Die Logs stammen laut Basetool nicht von deinem Konto: in der Zusammenfassung dein eigenes Konto wählen. Ist es doch deins, „Trotzdem synchronisieren" und das RSI-Handle im Basetool-Profil korrigieren. |
 | **Browser öffnet nicht.** | **„Browser erneut öffnen"** klicken; sonst abbrechen und JSON speichern + manuell importieren. |
 | **Ich will die gemerkte Anmeldung löschen.** | Start → **„Vom Basetool trennen"**. |
 | **Ich will die Einwilligungs-Abfrage zurück.** | `%APPDATA%\Basetool SC Extractor\config.json` löschen. |

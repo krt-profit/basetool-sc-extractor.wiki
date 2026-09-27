@@ -2,19 +2,22 @@
 
 Statt eine JSON-Datei zu speichern und von Hand hochzuladen, kannst du das Ergebnis
 **direkt an dein eigenes Basetool-Konto** senden. Das gilt für **beide** Workflows.
+Für Blueprints gibt es zusätzlich den **direkten Abgleich** — siehe
+**[Blueprints synchronisieren](#blueprints-synchronisieren)**.
 
 > **Wichtig:** Es wird **nichts automatisch** gesendet. Der Versand passiert
-> **ausschließlich**, wenn du den Knopf **„An Basetool senden"** klickst. Und auch
-> dann verlässt nur die fertige **JSON** deinen Rechner — **deine Screenshots
-> verlassen ihn nie.**
+> **ausschließlich**, wenn du **„An Basetool senden"** oder **„Blueprints
+> synchronisieren"** klickst. Und auch dann verlassen nur die Blueprint-Namen bzw. die
+> abgelesenen Werte deinen Rechner — **kein Spieler-Handle, keine Ordner- oder
+> Dateinamen, keine Screenshots, keine Logs.**
 
-> **Mindestens Version 2.9.1.** Seit dem 14.09.2026 läuft die Anmeldung über
-> `profit-base.online/auth`; die alte Adresse gibt es nicht mehr. Ältere Versionen
-> können deshalb **nicht mehr senden** — der Versand scheitert dann z. B. mit
-> *„token refresh failed: … unrecognized_name"* oder *„device-authorization request
-> failed: …"*. Abhilfe: aktualisieren (siehe **[Updates](Updates)**). Nimmt der
-> Server deine gemerkte Anmeldung danach nicht mehr an, verwirft die App sie von selbst
-> und fragt die Freigabe einmal neu im Browser ab.
+> **Die neue Austausch-Schnittstelle.** Die erste Version nach 2.9.1 sendet über die
+> Austausch-Schnittstelle des Basetools (`/exchange/v1`); die alten Adressen
+> (`/v1/blueprint-preview`, `/v1/refinery-extract`) werden gleichzeitig abgeschaltet.
+> Eine ältere Version zeigt dann *„Versand fehlgeschlagen: Diese Schnittstelle wurde
+> abgeschaltet. Bitte aktualisiere den SC Extractor auf die neueste Version."* —
+> Abhilfe: aktualisieren (siehe **[Updates](Updates)**). Nach dem Update meldest du dich
+> **einmal neu** im Browser an und gibst deinem PC einen Namen (siehe unten).
 
 ---
 
@@ -23,7 +26,8 @@ Statt eine JSON-Datei zu speichern und von Hand hochzuladen, kannst du das Ergeb
 Der orangefarbene Knopf **„An Basetool senden"** steht jeweils im **letzten Schritt**
 eines Workflows:
 
-- **Blueprints** — in der **Zusammenfassung** (Schritt 3).
+- **Blueprints** — in der **Zusammenfassung** (Schritt 3), daneben **„Blueprints
+  synchronisieren"**.
 - **Refinery** — im **Export**-Schritt (Schritt 5).
 
 Daneben gibt es immer die Alternative **„Als JSON exportieren"**, falls du lieber
@@ -37,33 +41,44 @@ eine Datei speichern und manuell importieren willst.
 
 ## Der Versand Schritt für Schritt
 
-### 1. Einwilligung (nur beim allerersten Mal)
+### 1. Einwilligung und Name dieser Installation (beim ersten Mal)
 
-Beim allerersten Senden erscheint ein Hinweis **„An Basetool senden"** mit der
-Erklärung, was gesendet wird:
+Beim ersten Senden erscheint ein Hinweis **„An Basetool senden"** mit der Erklärung,
+was gesendet wird:
 
 > „Die erzeugte JSON-Datei wird über eine verschlüsselte Verbindung an dein eigenes
-> Basetool-Konto gesendet (enthält dein Spieler-Handle und die abgefragten
-> Mengen/Beträge). Danach öffnet sich die Basetool-Seite mit vorausgefüllten Werten
-> — gespeichert wird erst nach deiner Prüfung dort. Bilder verlassen deinen Rechner
-> nie."
+> Basetool-Konto gesendet (Blueprint-Namen bzw. die abgelesenen Mengen/Beträge — kein
+> Spieler-Handle, keine Ordner- oder Dateinamen). Danach öffnet sich die
+> Basetool-Seite mit vorausgefüllten Werten — gespeichert wird erst nach deiner Prüfung
+> dort. Bilder und Logs verlassen deinen Rechner nie."
 
-Mit **„Senden"** stimmst du zu (das wird gemerkt — die Abfrage kommt **kein** zweites
-Mal), mit **„Abbrechen"** brichst du ab.
+Darunter fragt die App nach dem **Namen dieser Installation** (vorausgefüllt:
+„Windows-PC"). Unter diesem Namen erscheint dein PC im Basetool unter **„Verbundene
+Anwendungen"** — dort siehst du ihn und kannst ihn auch trennen. Erlaubt sind höchstens
+40 Zeichen: Buchstaben, Ziffern, Leerzeichen, `-`, `_` und `.`. Wähle etwas, woran
+**du** den Rechner erkennst („Spiele-PC", „Laptop") — die App nimmt dafür bewusst nie
+den Computernamen.
+
+Mit **„Senden"** stimmst du zu (das wird gemerkt), mit **„Abbrechen"** brichst du ab.
 
 ### 2. Im Browser bestätigen (Anmeldung)
 
-Beim ersten Senden (oder wenn die gemerkte Anmeldung abgelaufen ist) öffnet die App
+Beim ersten Senden (oder wenn die gemerkte Anmeldung nicht mehr reicht) öffnet die App
 **deinen Browser** und zeigt im Fenster **„Im Browser bestätigen"** einen **Code**
 (z. B. „Code: ABCD-EFGH"):
 
 > „Wir haben deinen Browser geöffnet. Melde dich an (falls nötig) und bestätige den
 > unten gezeigten Code, um den Versand freizugeben."
 
-Im Browser meldest du dich bei deinem Basetool-Konto an (falls nicht schon
-geschehen) und bestätigst den angezeigten Code. Bist du bereits angemeldet, genügt
-meist ein einziger Klick. Solange wartet die App (*„Warte auf Freigabe…"*). Öffnet
+Im Browser meldest du dich bei deinem Basetool-Konto an (falls nicht schon geschehen)
+und bestätigst den angezeigten Code. **Gib nur Codes ein, die du selbst gerade auf
+deinem PC erzeugt hast.** Solange wartet die App (*„Warte auf Freigabe…"*). Öffnet
 sich kein Browser, hilft **„Browser erneut öffnen"**.
+
+Steht über dem Code ein Hinweis zur **einmaligen Neuanmeldung**, erklärt er, warum die
+gemerkte Anmeldung nicht mehr reicht — nach dem Umstieg auf die Austausch-Schnittstelle
+oder nachdem du den direkten Abgleich eingeschaltet hast (der braucht zusätzliche
+Berechtigungen, die eine bestehende Anmeldung nicht nachträglich bekommen kann).
 
 ### 3. Senden & Fertig
 
@@ -80,11 +95,51 @@ liegen trotzdem im Basetool bereit).
 
 ---
 
+## Blueprints synchronisieren
+
+In der Blueprint-Zusammenfassung steht neben **„An Basetool senden"** der Knopf
+**„Blueprints synchronisieren"**. Der Unterschied:
+
+| | An Basetool senden | Blueprints synchronisieren |
+|---|---|---|
+| Wohin | Vorschau im Browser, du übernimmst | direkt in **„Meine Blueprints"** |
+| Prüfung | du prüfst jede Zeile | keine Prüfung — nur Hinzufügen |
+| Entfernt etwas? | nein | **nie** |
+
+Beim **ersten Mal** erklärt die App, was der Abgleich tut, und fragt, ob du ihn
+einschalten willst (**„Einschalten und synchronisieren"**). Danach meldest du dich
+**einmal neu** an. Der Abgleich:
+
+1. **prüft das Spielkonto:** Vor dem ersten Abgleich eines Kontos fragt die App das
+   Basetool, ob das Spielkonto aus den Logs zu deinem Basetool-Konto gehört. Dafür wird
+   nur das Handle an diese eine Prüfung geschickt — gespeichert wird es nirgends.
+   - Passt es **nicht** („Anderes Spielkonto?"), hält die App an. Stammen die Logs von
+     einem anderen Konto, wähle in der Zusammenfassung dein eigenes. Nur wenn es
+     wirklich deins ist: **„Trotzdem synchronisieren"** — und das RSI-Handle in deinem
+     Basetool-Profil korrigieren.
+   - Steht in deinem Profil **kein** RSI-Handle, gleicht die App trotzdem ab und weist
+     darauf hin.
+2. **liest zuerst deine Blueprints im Basetool** und fügt dann **nur hinzu, was dort
+   fehlt**. Er entfernt **nie** etwas — das Log beweist nur, dass du einen Blueprint
+   bekommen hast, nicht, dass er weg ist.
+3. **ordnet die Namen mit derselben Zuordnung zu wie der Web-Import.** Namen, die das
+   Basetool nicht kennt oder die auf mehrere Blueprints passen, listet die App auf —
+   die importierst du im Web.
+4. **fügt nicht wieder hinzu, was du im Basetool gelöscht hast.** Diese Blueprints
+   stehen im Ergebnis; nur wenn du **„Trotzdem hinzufügen"** klickst, kommen sie
+   zurück.
+
+Jeden Abgleich kannst du im Basetool unter **„Verbundene Anwendungen"** rückgängig
+machen.
+
+---
+
 ## Gemerkte Anmeldung („verbunden bleiben")
 
 Nach der ersten erfolgreichen Anmeldung **merkt** sich die App die Verbindung. Beim
 nächsten Senden läuft alles **still im Hintergrund** — ohne Browser, ohne Code: Du
-siehst nur kurz *„Sende an Basetool…"* und dann *„Gesendet"*.
+siehst nur kurz *„Sende an Basetool…"* und dann *„Gesendet"*. Auch ein Abmelden im
+Basetool-Web beendet diese gemerkte Anmeldung nicht.
 
 Auf der **Start**-Seite zeigt ein kleiner Punkt unten rechts den Status:
 
@@ -93,21 +148,26 @@ Auf der **Start**-Seite zeigt ein kleiner Punkt unten rechts den Status:
 
 ---
 
-## Verbindung trennen („Vom Basetool trennen")
+## Verbindung trennen
 
-Auf der **Start**-Seite klickst du bei bestehender Verbindung auf **„Vom Basetool
-trennen"**. Eine Rückfrage erklärt:
+**Im Extractor:** Auf der **Start**-Seite klickst du bei bestehender Verbindung auf
+**„Vom Basetool trennen"**. Eine Rückfrage erklärt:
 
 > „Die gespeicherte Anmeldung wird zurückgezogen und vom Rechner gelöscht. Beim
 > nächsten Senden wird die Freigabe erneut abgefragt."
 
 Mit **„Trennen"** wird die Anmeldung **serverseitig zurückgezogen** und **lokal
-gelöscht**. Danach verlangt das nächste Senden wieder die Browser-Freigabe.
+gelöscht**.
+
+**Im Basetool:** Unter **„Verbundene Anwendungen"** kannst du **diese Installation**
+(z. B. „Spiele-PC") oder den **SC Extractor als Ganzes** trennen. Beim nächsten Senden
+sagt die App dann, dass die Verbindung getrennt wurde, löscht die gespeicherte
+Anmeldung und fragt die Freigabe beim Senden danach neu ab.
 
 > **Hinweis:** Das Trennen entfernt nur die **gespeicherte Anmeldung**, nicht die
-> einmal erteilte **Einwilligung** (die liegt in der `config.json`). Willst du auch
-> die Einwilligungs-Abfrage zurücksetzen, lösche die `config.json` — siehe
-> **[Datenschutz](Datenschutz)** und **[Deinstallation](Deinstallation)**.
+> einmal erteilte **Einwilligung** und den **Namen** (die liegen in der `config.json`).
+> Willst du auch die Einwilligungs-Abfrage zurücksetzen, lösche die `config.json` —
+> siehe **[Datenschutz](Datenschutz)** und **[Deinstallation](Deinstallation)**.
 
 ---
 
@@ -118,8 +178,8 @@ des Programmordners:
 
 | Datei | Ort | Inhalt |
 |---|---|---|
-| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. (Die Datei kann schon vorher existieren: ein erfolgreicher Blueprint-Lauf legt sie an, um sich den Ordner zu merken.) |
-| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt) und der **Name** des Schlüssels, an den sie gebunden ist. |
+| `config.json` | `%APPDATA%\Basetool SC Extractor\` | Die erteilte Einwilligung, der Name dieser Installation, ob der direkte Abgleich eingeschaltet ist, die Ziel-Adresse und der zuletzt genutzte Channel-Ordner — **kein Geheimnis**. (Die Datei kann schon vorher existieren: ein erfolgreicher Blueprint-Lauf legt sie an, um sich den Ordner zu merken.) |
+| Auffrischungs-Token | Windows-**Anmeldeinformations-Manager**, Eintrag „Basetool SC Extractor" | Die gemerkte Anmeldung (DPAPI-geschützt), der **Name** des Schlüssels, an den sie gebunden ist, und welche Berechtigungen sie hat. |
 
 > **Warum eine Kopie nichts nützt:** Die gemerkte Anmeldung ist an einen privaten
 > Schlüssel gebunden (Verfahren **DPoP**, RFC 9449). Der Schlüssel liegt im
@@ -127,10 +187,10 @@ des Programmordners:
 > sich **nicht exportieren**, auch nicht von der App selbst. Sie kann damit nur signieren.
 > Eine Kopie des Eintrags ist deshalb auf keinem anderen Rechner verwendbar.
 
-> **Einmalige Neuanmeldung nach dem Update:** Versionen bis 2.9.1 haben den Schlüssel im
-> selben Eintrag gespeichert. Beim ersten Senden nach dem Update wird die alte Anmeldung
-> zurückgezogen und gelöscht, und du bestätigst die Anmeldung einmal im Browser — die App
-> sagt dir dabei, warum.
+> **Der Schlüssel ist deine Installation.** Das Basetool erkennt diesen PC an genau
+> diesem Schlüssel. Kann Windows keinen dauerhaften Schlüssel anlegen, sendet die App
+> **gar nicht** — sonst wäre jeder Start eine neue Installation. Dann bleibt der Weg
+> über **„Als JSON exportieren"** und den Import im Web.
 
 Beides bleibt bei einer Deinstallation **erhalten** — wie du es entfernst, steht
 unter **[Deinstallation](Deinstallation)**.
@@ -139,23 +199,25 @@ unter **[Deinstallation](Deinstallation)**.
 
 ## Wenn der Versand fehlschlägt
 
-Schlägt etwas fehl, zeigt die App **„Versand fehlgeschlagen: …"** mit einer kurzen
-Begründung. Du hast dann immer die Möglichkeit, stattdessen **„Stattdessen als JSON
-speichern"** zu wählen und die Datei manuell hochzuladen.
+Schlägt etwas fehl, zeigt die App eine kurze Begründung. Beim Senden hast du dann immer
+die Möglichkeit, **„Stattdessen als JSON speichern"** zu wählen und die Datei manuell
+hochzuladen.
 
 Die häufigsten Fälle:
 
-| Meldung (nach „Versand fehlgeschlagen:") | Ursache | Lösung |
+| Meldung | Ursache | Lösung |
 |---|---|---|
 | **„the approval window expired — please try again"** | Du hast die Freigabe im Browser nicht rechtzeitig (~10 Min.) bestätigt. | Erneut senden und im Browser zügig bestätigen. |
 | **„the request was denied"** | Die Anfrage wurde im Browser abgelehnt. | Erneut senden und **bestätigen** (mit dem richtigen Konto). |
 | **„could not reach the basetool: …"** | Keine Verbindung zum Server (Netz, DNS, Firewall). | Internetverbindung/Firewall prüfen, erneut versuchen — oder JSON speichern und manuell hochladen. |
-| **„the basetool rejected the upload (HTTP …)"** bzw. eine Server-Meldung | Der Server hat die Daten abgelehnt (z. B. Prüf-/Kontingentgrund). | Die Server-Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
-| **„device-authorization request failed: …"** | Der Anmeldeserver war nicht erreichbar. | Verbindung prüfen, später erneut versuchen. Steht dahinter `unrecognized_name`, ist deine Version zu alt — siehe oben: mindestens 2.9.1. |
-| **„token refresh failed: … unrecognized_name"** | Eine Version vor 2.9.1 sucht den Anmeldedienst unter der alten, abgeschalteten Adresse. | Auf die aktuelle Version aktualisieren (**[Updates](Updates)**). |
-| **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Die Anmeldung wird nur in einem **Zeitfenster von wenigen Sekunden** akzeptiert (die App signiert jede Anfrage mit einem Zeitstempel). Geht deine Uhr zu weit falsch, schlägt schon die Anmeldung fehl. | Unter **Einstellungen → Zeit und Sprache → Datum und Uhrzeit** die Uhr synchronisieren („Jetzt synchronisieren"), dann erneut senden. |
-| **„Versand abgelehnt: Das Basetool nimmt Daten nur von freigegebenen Programmen an …"** | Diese Programmversion steht nicht auf der serverseitigen Freigabeliste (z. B. ein selbst gebauter Fork mit geänderter Kennung). Ein erneuter Versuch ändert daran nichts. | Eine **offizielle Version** von der [Releases-Seite](https://github.com/krt-profit/basetool-sc-extractor/releases) verwenden; bleibt es dabei, @greluc melden. |
-| **„Der Server verlangt ein zusätzliches Sicherheitsverfahren (DPoP-Nonce) …"** | Der Server fordert einen Handshake, den diese Version nicht beherrscht. Kein Bedienfehler und durch Wiederholen nicht behebbar. | @greluc melden — das braucht eine neue Version des Extractors. Bis dahin: **„Als JSON exportieren"** und manuell importieren. |
+| **„Diese Version des SC Extractors ist zu alt …"** | Das Basetool verlangt eine neuere Version. | Aktualisieren (**[Updates](Updates)**). |
+| **„Diese Verbindung wurde im Basetool unter „Verbundene Anwendungen" getrennt …"** | Du hast diese Installation oder den Extractor im Basetool getrennt. | Einfach erneut senden — die App meldet sich neu an. |
+| **„Diese Funktion ist für den SC Extractor im Basetool gerade nicht freigegeben …"** | Die Funktion ist serverseitig (noch) nicht für den Extractor freigegeben, oder du hast sie bei der Anmeldung nicht bestätigt. | Später erneut versuchen oder @greluc fragen. |
+| **„Versand abgelehnt: Das Basetool nimmt Daten nur von freigegebenen Programmen an …"** | Diese Programmversion ist nicht (mehr) freigegeben — z. B. ein selbst gebauter Fork. | Eine **offizielle Version** von der [Releases-Seite](https://github.com/krt-profit/basetool-sc-extractor/releases) verwenden; bleibt es dabei, @greluc melden. |
+| **„Senden ist auf diesem Rechner nicht möglich: Windows stellt keinen Schlüsselspeicher bereit …"** | Windows kann keinen dauerhaften, nicht exportierbaren Schlüssel anlegen. | **„Als JSON exportieren"** und im Basetool importieren. |
+| **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Die Anmeldung wird nur in einem **Zeitfenster von wenigen Sekunden** akzeptiert. | Unter **Einstellungen → Zeit und Sprache → Datum und Uhrzeit** die Uhr synchronisieren („Jetzt synchronisieren"), dann erneut senden. |
+| **„Diese Schnittstelle wurde abgeschaltet …"** | Eine alte Version spricht noch die abgeschalteten Adressen an. | Aktualisieren (**[Updates](Updates)**). |
+| eine andere Server-Meldung | Der Server hat die Daten abgelehnt (z. B. Prüf- oder Kontingentgrund). | Die Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
 
 > **Browser öffnet nicht?** Hat dein System keinen funktionierenden Standardbrowser,
 > kann die automatische Anmeldung hängen. Workaround: abbrechen und stattdessen **„Als
@@ -166,6 +228,7 @@ Manueller Import im Basetool:
 - **Refinery:** *Raffinerieverwaltung → „Neuer Auftrag" → „Aus Screenshot-Extract
   importieren (JSON)" → Datei wählen → Formular prüfen und speichern.*
 - **Blueprints:** *Meine Blueprints → „JSON importieren" → Vorschau prüfen → übernehmen.*
+  Das Basetool liest das neue Dateiformat und auch Dateien älterer Versionen.
 
 Ist der Knopf im Refinery-Export ausgegraut, fehlt dem Auftrag etwas, das das Basetool
 verlangt — siehe **[Workflow: Refinery → Wenn „An Basetool senden" gesperrt ist](Workflow-Refinery#wenn-an-basetool-senden-gesperrt-ist)**.
