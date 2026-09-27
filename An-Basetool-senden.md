@@ -11,7 +11,7 @@ Für Blueprints gibt es zusätzlich den **direkten Abgleich** — siehe
 > abgelesenen Werte deinen Rechner — **kein Spieler-Handle, keine Ordner- oder
 > Dateinamen, keine Screenshots, keine Logs.**
 
-> **Die neue Austausch-Schnittstelle.** Die erste Version nach 2.9.1 sendet über die
+> **Die neue Austausch-Schnittstelle.** Ab Version **2.10.0** sendet der Extractor über die
 > Austausch-Schnittstelle des Basetools (`/exchange/v1`); die alten Adressen
 > (`/v1/blueprint-preview`, `/v1/refinery-extract`) werden gleichzeitig abgeschaltet.
 > Eine ältere Version zeigt dann *„Versand fehlgeschlagen: Diese Schnittstelle wurde

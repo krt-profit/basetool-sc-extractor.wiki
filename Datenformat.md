@@ -11,7 +11,7 @@ exportiert (bzw. gesendet) wird.
 
 ## Blueprints — `blueprints.json` (Format `basetool.blueprints` 1.0)
 
-Seit der ersten Version nach 2.9.1 ist die Blueprint-Datei das **Austauschformat** des
+Seit Version **2.10.0** ist die Blueprint-Datei das **Austauschformat** des
 Basetools — dieselbe Form, die auch **„An Basetool senden"** überträgt. Sie enthält nur
 die Blueprints des **gewählten Spielkontos**, jedes Produkt **einmal**.
 
