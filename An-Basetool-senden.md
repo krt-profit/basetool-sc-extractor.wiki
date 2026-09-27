@@ -67,13 +67,17 @@ Beim ersten Senden (oder wenn die gemerkte Anmeldung nicht mehr reicht) öffnet 
 **deinen Browser** und zeigt im Fenster **„Im Browser bestätigen"** einen **Code**
 (z. B. „Code: ABCD-EFGH"):
 
-> „Wir haben deinen Browser geöffnet. Melde dich an (falls nötig) und bestätige den
-> unten gezeigten Code, um den Versand freizugeben."
+> „Wir haben deinen Browser geöffnet. Melde dich an (falls nötig), gib dort den unten
+> gezeigten Code ein und bestätige die Freigabe. Gib nur Codes ein, die dir diese App
+> gerade anzeigt."
 
-Im Browser meldest du dich bei deinem Basetool-Konto an (falls nicht schon geschehen)
-und bestätigst den angezeigten Code. **Gib nur Codes ein, die du selbst gerade auf
-deinem PC erzeugt hast.** Solange wartet die App (*„Warte auf Freigabe…"*). Öffnet
-sich kein Browser, hilft **„Browser erneut öffnen"**.
+Im Browser meldest du dich bei deinem Basetool-Konto an (falls nicht schon geschehen),
+**tippst den Code aus der App ab** und bestätigst auf der folgenden Seite die
+angefragten Berechtigungen. Die App öffnet bewusst die Seite **ohne** vorausgefüllten
+Code: So siehst du jedes Mal die Warnung, nur eigene Codes einzugeben — ein fremder Code,
+den dir jemand schickt, würde **seinem** Programm Zugriff auf dein Konto geben. **Gib nur
+Codes ein, die du selbst gerade auf deinem PC erzeugt hast.** Solange wartet die App
+(*„Warte auf Freigabe…"*). Öffnet sich kein Browser, hilft **„Browser erneut öffnen"**.
 
 Steht über dem Code ein Hinweis zur **einmaligen Neuanmeldung**, erklärt er, warum die
 gemerkte Anmeldung nicht mehr reicht — nach dem Umstieg auf die Austausch-Schnittstelle
