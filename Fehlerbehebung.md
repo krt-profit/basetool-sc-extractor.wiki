@@ -134,6 +134,9 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 | **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Uhr synchronisieren: **Einstellungen → Zeit und Sprache → Datum und Uhrzeit → „Jetzt synchronisieren"**, dann erneut senden. Die Anmeldung akzeptiert nur ein Zeitfenster von wenigen Sekunden. |
 | **„Versand abgelehnt: … nur von freigegebenen Programmen …"** | Eine **offizielle** Version von der Releases-Seite verwenden (ein Fork wird abgelehnt); bleibt es dabei, @greluc melden. |
 | **„Anderes Spielkonto?"** beim Synchronisieren | Die Logs stammen laut Basetool nicht von deinem Konto: in der Zusammenfassung dein eigenes Konto wählen. Ist es doch deins, „Trotzdem synchronisieren" und das RSI-Handle im Basetool-Profil korrigieren. |
+| **„Ist das dein Spielkonto?"** beim Synchronisieren | In deinem Basetool-Profil steht kein RSI-Handle, deshalb kann das Basetool nicht prüfen. Nur bestätigen, wenn das Konto deins ist — und das RSI-Handle im Profil eintragen, dann entfällt die Frage. |
+| **„… bittet um eine Pause"**, **„… Tageskontingent … aufgebraucht"**, **„… gerade nicht erreichbar"** | Die genannte Zeit abwarten und erneut senden — Details unter **[An Basetool senden](An-Basetool-senden)**. |
+| **„Referenz für eine Meldung: …"** unter einer Fehlermeldung | Diese Referenz beim Melden des Fehlers mit angeben. |
 | **Browser öffnet nicht.** | **„Browser erneut öffnen"** klicken; sonst abbrechen und JSON speichern + manuell importieren. |
 | **Ich will die gemerkte Anmeldung löschen.** | Start → **„Vom Basetool trennen"**. |
 | **Ich will die Einwilligungs-Abfrage zurück.** | `%APPDATA%\Basetool SC Extractor\config.json` löschen. |

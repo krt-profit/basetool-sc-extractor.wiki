@@ -121,8 +121,10 @@ einschalten willst (**„Einschalten und synchronisieren"**). Danach meldest du 
      einem anderen Konto, wähle in der Zusammenfassung dein eigenes. Nur wenn es
      wirklich deins ist: **„Trotzdem synchronisieren"** — und das RSI-Handle in deinem
      Basetool-Profil korrigieren.
-   - Steht in deinem Profil **kein** RSI-Handle, gleicht die App trotzdem ab und weist
-     darauf hin.
+   - Steht in deinem Profil **kein** RSI-Handle, kann das Basetool nicht prüfen. Die App
+     fragt dann **„Ist das dein Spielkonto?"** und gleicht erst ab, wenn du **„Ja, es ist
+     meins"** bestätigst. Trägst du dein RSI-Handle im Basetool-Profil ein, entfällt die
+     Frage. Deine Antwort gilt, bis du die App schließt.
 2. **liest zuerst deine Blueprints im Basetool** und fügt dann **nur hinzu, was dort
    fehlt**. Er entfernt **nie** etwas — das Log beweist nur, dass du einen Blueprint
    bekommen hast, nicht, dass er weg ist.
@@ -203,9 +205,11 @@ unter **[Deinstallation](Deinstallation)**.
 
 ## Wenn der Versand fehlschlägt
 
-Schlägt etwas fehl, zeigt die App eine kurze Begründung. Beim Senden hast du dann immer
-die Möglichkeit, **„Stattdessen als JSON speichern"** zu wählen und die Datei manuell
-hochzuladen.
+Schlägt etwas fehl, zeigt die App eine kurze Begründung und was zu tun ist. Kam die
+Ablehnung vom Basetool, endet die Meldung mit **„Referenz für eine Meldung: …"** — diese
+Referenz bitte angeben, wenn du den Fehler meldest; damit lässt sich die Anfrage im
+Basetool wiederfinden. Beim Senden hast du dann immer die Möglichkeit, **„Stattdessen als
+JSON speichern"** zu wählen und die Datei manuell hochzuladen.
 
 Die häufigsten Fälle:
 
@@ -221,7 +225,16 @@ Die häufigsten Fälle:
 | **„Senden ist auf diesem Rechner nicht möglich: Windows stellt keinen Schlüsselspeicher bereit …"** | Windows kann keinen dauerhaften, nicht exportierbaren Schlüssel anlegen. | **„Als JSON exportieren"** und im Basetool importieren. |
 | **„Deine Systemuhr geht rund … Sekunden vor/nach."** | Die Anmeldung wird nur in einem **Zeitfenster von wenigen Sekunden** akzeptiert. | Unter **Einstellungen → Zeit und Sprache → Datum und Uhrzeit** die Uhr synchronisieren („Jetzt synchronisieren"), dann erneut senden. |
 | **„Diese Schnittstelle wurde abgeschaltet …"** | Eine alte Version spricht noch die abgeschalteten Adressen an. | Aktualisieren (**[Updates](Updates)**). |
-| eine andere Server-Meldung | Der Server hat die Daten abgelehnt (z. B. Prüf- oder Kontingentgrund). | Die Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
+| **„Das Basetool bittet um eine Pause …"** | Zu viele Anfragen in kurzer Zeit. | Die genannte Zeit abwarten, dann erneut senden. |
+| **„Das Tageskontingent für Übertragungen ist aufgebraucht …"** | Das Tageslimit für Schreibvorgänge ist erreicht. | Später (spätestens am nächsten Tag) erneut senden. |
+| **„Das Basetool ist gerade nicht erreichbar …"** | Wartung oder eine kurze Störung. | Die genannte Zeit abwarten, dann erneut senden. |
+| **„… die aktuellen Nutzungsbedingungen … noch nicht angenommen"** | Im Basetool wartet eine neue Fassung der Bedingungen. | Das Basetool im Browser öffnen, zustimmen, erneut senden. |
+| **„… Registrierung … wartet noch auf Freischaltung"** | Dein Basetool-Konto ist noch nicht freigeschaltet. | Freischaltung abwarten. |
+| **„Dein Basetool-Konto darf das nicht …"** | Deinem Konto fehlt die Berechtigung. | @greluc oder die Organisationsleitung fragen. |
+| **„Das Basetool hat die Anmeldung auch nach einer Erneuerung nicht angenommen …"** | Die gespeicherte Anmeldung wird nicht mehr akzeptiert. | Später erneut; hilft das nicht: Start → **„Vom Basetool trennen"** und beim nächsten Senden neu anmelden. |
+| **„Nicht gesendet: … mehr, als ein Import aufnehmen kann (höchstens 2000)"** | Ein Import nimmt höchstens 2000 Blueprints auf. | **„Blueprints synchronisieren"** verwenden. |
+| **„Die Daten passen nicht zum Format des Basetools …"** | Das Basetool hat den Inhalt als ungültig abgelehnt. | JSON speichern und @greluc melden (mit der Referenz). |
+| eine andere Server-Meldung | Der Server hat die Daten aus einem anderen Grund abgelehnt. | Die Meldung lesen; im Zweifel JSON speichern und manuell importieren. |
 
 > **Browser öffnet nicht?** Hat dein System keinen funktionierenden Standardbrowser,
 > kann die automatische Anmeldung hängen. Workaround: abbrechen und stattdessen **„Als
