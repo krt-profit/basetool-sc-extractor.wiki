@@ -135,6 +135,7 @@ Volle Anleitung: **[Ollama & Hardware einrichten](Ollama-und-Hardware)**.
 | **„Versand abgelehnt: … nur von freigegebenen Programmen …"** | Eine **offizielle** Version von der Releases-Seite verwenden (ein Fork wird abgelehnt); bleibt es dabei, @greluc melden. |
 | **„Anderes Spielkonto?"** beim Synchronisieren | Die Logs stammen laut Basetool nicht von deinem Konto: in der Zusammenfassung dein eigenes Konto wählen. Ist es doch deins, „Trotzdem synchronisieren" und das RSI-Handle im Basetool-Profil korrigieren. |
 | **„Ist das dein Spielkonto?"** beim Synchronisieren | In deinem Basetool-Profil steht kein RSI-Handle, deshalb kann das Basetool nicht prüfen. Nur bestätigen, wenn das Konto deins ist — und das RSI-Handle im Profil eintragen, dann entfällt die Frage. |
+| **„Noch nicht möglich: Die Anmeldung für diese Version ist im Basetool noch nicht freigeschaltet …"** | Die Umstellung auf die neue Schnittstelle läuft gerade noch. Etwas später erneut senden; so lange die Daten als JSON speichern. |
 | **„… bittet um eine Pause"**, **„… Tageskontingent … aufgebraucht"**, **„… gerade nicht erreichbar"** | Die genannte Zeit abwarten und erneut senden — Details unter **[An Basetool senden](An-Basetool-senden)**. |
 | **„Referenz für eine Meldung: …"** unter einer Fehlermeldung | Diese Referenz beim Melden des Fehlers mit angeben. |
 | **Browser öffnet nicht.** | **„Browser erneut öffnen"** klicken; sonst abbrechen und JSON speichern + manuell importieren. |
