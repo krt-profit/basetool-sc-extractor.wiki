@@ -72,7 +72,8 @@ Beim ersten Senden (oder wenn die gemerkte Anmeldung nicht mehr reicht) öffnet 
 > gerade anzeigt."
 
 Im Browser meldest du dich bei deinem Basetool-Konto an (falls nicht schon geschehen),
-**tippst den Code aus der App ab** und bestätigst auf der folgenden Seite die
+**gibst den Code aus der App ein** — abtippen, markieren oder mit **„Code kopieren"** in
+die Zwischenablage legen und im Browser einfügen — und bestätigst auf der folgenden Seite die
 angefragten Berechtigungen. Die App öffnet bewusst die Seite **ohne** vorausgefüllten
 Code: So siehst du jedes Mal die Warnung, nur eigene Codes einzugeben — ein fremder Code,
 den dir jemand schickt, würde **seinem** Programm Zugriff auf dein Konto geben. **Gib nur
