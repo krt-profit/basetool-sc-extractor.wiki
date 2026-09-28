@@ -228,6 +228,7 @@ Die häufigsten Fälle:
 | **„Das Basetool bittet um eine Pause …"** | Zu viele Anfragen in kurzer Zeit. | Die genannte Zeit abwarten, dann erneut senden. |
 | **„Das Tageskontingent für Übertragungen ist aufgebraucht …"** | Das Tageslimit für Schreibvorgänge ist erreicht. | Später (spätestens am nächsten Tag) erneut senden. |
 | **„Das Basetool ist gerade nicht erreichbar …"** | Wartung oder eine kurze Störung. | Die genannte Zeit abwarten, dann erneut senden. |
+| **„Noch nicht gesendet: Nach einem Fehler wartet der Extractor …"** | Nach einem Fehler wartet die App vor dem nächsten Versuch — erst 5 Sekunden, nach jedem weiteren Fehler doppelt so lange (höchstens 5 Minuten), und nie kürzer, als das Basetool verlangt. Das schützt das Basetool vor Anfragewellen. | Die genannte Zeit abwarten, dann erneut senden. |
 | **„… die aktuellen Nutzungsbedingungen … noch nicht angenommen"** | Im Basetool wartet eine neue Fassung der Bedingungen. | Das Basetool im Browser öffnen, zustimmen, erneut senden. |
 | **„… Registrierung … wartet noch auf Freischaltung"** | Dein Basetool-Konto ist noch nicht freigeschaltet. | Freischaltung abwarten. |
 | **„Dein Basetool-Konto darf das nicht …"** | Deinem Konto fehlt die Berechtigung. | @greluc oder die Organisationsleitung fragen. |
